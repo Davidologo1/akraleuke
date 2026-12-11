@@ -1,598 +1,534 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ákra Leuké · El Tossal de Manises y la ciudad de Amílcar Barca</title>
-<meta name="claude:search" content="Web divulgativa sobre una tesis doctoral de arqueología: el Tossal de Manises en Alicante y la ciudad púnica de Ákra Leuké. Se recorre en nueve salas con cronologías, mapas, comparador de fotos, textos antiguos comentados, una balanza de argumentos y un cuestionario. Estilo editorial de museo en tonos piedra, azul mar y terracota.">
-<meta name="description" content="Web divulgativa de la tesis doctoral de Manuel H. Olcina Doménech: El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento y la etapa prerromana (MARQ, 2024).">
-<meta name="author" content="David López Serrano">
-<meta property="og:title" content="Ákra Leuké · El Tossal de Manises">
-<meta property="og:description" content="¿Fundó Amílcar Barca su «grandísima ciudad» en Alicante? Una tesis doctoral contada para todos.">
-<meta property="og:image" content="img/recreacion-fortificacion.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f5c7a'/%3E%3Cpath d='M10 44 L32 20 L54 44 Z' fill='%23f4f1ea'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="title">Ákra Leuké · El Tossal de Manises y la ciudad de Amílcar Barca</title>
+<meta content="Web divulgativa sobre una tesis doctoral de arqueología: el Tossal de Manises en Alicante y la ciudad púnica de Ákra Leuké. Se recorre en nueve salas con cronologías, mapas, comparador de fotos, textos antiguos comentados, una balanza de argumentos y un cuestionario. Estilo editorial de museo en tonos piedra, azul mar y terracota." name="claude:search"/>
+<meta content="Web divulgativa de la tesis doctoral de Manuel H. Olcina Doménech: El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento y la etapa prerromana (MARQ, 2024)." data-i18n-a="content:meta" name="description"/>
+<meta content="David López Serrano" name="author"/>
+<meta content="Ákra Leuké · El Tossal de Manises" property="og:title"/>
+<meta content="¿Fundó Amílcar Barca su «grandísima ciudad» en Alicante? Una tesis doctoral contada para todos." property="og:description"/>
+<meta content="img/recreacion-fortificacion.jpg" property="og:image"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f5c7a'/%3E%3Cpath d='M10 44 L32 20 L54 44 Z' fill='%23f4f1ea'/%3E%3C/svg%3E" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="vendor/leaflet/leaflet.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
 </head>
 <body>
-<a class="skip" href="#principal">Saltar al contenido</a>
-
+<a class="skip" data-i18n="h1" href="#principal">Saltar al contenido</a>
 <header class="barra" id="barra">
-  <a class="marca" href="#inicio" aria-label="Inicio"><span class="marca-gr">Ἄκρα Λευκή</span><span class="marca-es">Ákra Leuké</span></a>
-  <nav class="nav" id="nav" aria-label="Salas de la web">
-    <a href="#tesis"><b>I</b> La tesis</a>
-    <a href="#lugar"><b>II</b> El lugar</a>
-    <a href="#nombres"><b>III</b> Los nombres</a>
-    <a href="#investigacion"><b>IV</b> 500 años</a>
-    <a href="#ciudad"><b>V</b> Ciudad púnica</a>
-    <a href="#excavacion"><b>VI</b> Excavar</a>
-    <a href="#fuentes"><b>VII</b> Los textos</a>
-    <a href="#cabo"><b>VIII</b> Cabo Blanco</a>
-    <a href="#veredicto"><b>IX</b> Veredicto</a>
-    <a href="#recursos"><b>X</b> Recursos</a>
-  </nav>
-  <div class="nivel" role="group" aria-label="Nivel de lectura">
-    <button type="button" data-nivel="esencial">Esencial</button>
-    <button type="button" data-nivel="completo" class="on">A fondo</button>
-  </div>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Salas</button>
-  <div class="progreso" id="progreso"></div>
+<a aria-label="Inicio" class="marca" data-i18n-a="aria-label:a1" href="#inicio"><span class="marca-gr" data-i18n="h2">Ἄκρα Λευκή</span><span class="marca-es" data-i18n="h3">Ákra Leuké</span></a>
+<nav aria-label="Salas de la web" class="nav" data-i18n-a="aria-label:a2" id="nav">
+<a data-i18n="h4" href="#tesis"><b>I</b> La tesis</a>
+<a data-i18n="h5" href="#lugar"><b>II</b> El lugar</a>
+<a data-i18n="h6" href="#nombres"><b>III</b> Los nombres</a>
+<a data-i18n="h7" href="#investigacion"><b>IV</b> 500 años</a>
+<a data-i18n="h8" href="#ciudad"><b>V</b> Ciudad púnica</a>
+<a data-i18n="h9" href="#excavacion"><b>VI</b> Excavar</a>
+<a data-i18n="h10" href="#fuentes"><b>VII</b> Los textos</a>
+<a data-i18n="h11" href="#cabo"><b>VIII</b> Cabo Blanco</a>
+<a data-i18n="h12" href="#veredicto"><b>IX</b> Veredicto</a>
+<a data-i18n="h13" href="#recursos"><b>X</b> Recursos</a>
+</nav>
+<div class="idioma" id="idioma" data-noi18n=""><button aria-controls="idiomaLista" aria-expanded="false" aria-label="Idioma · Language" class="idioma-btn" id="idiomaBtn" type="button"><svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="none" r="9.5" stroke="currentColor" stroke-width="1.6"></circle><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5C9.4 18.7 8.1 15.5 8.1 12S9.4 5.3 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg><b>ES</b></button><ul class="idioma-lista" hidden="" id="idiomaLista"></ul></div>
+  <div aria-label="Nivel de lectura" class="nivel" data-i18n-a="aria-label:a3" role="group">
+<button data-i18n="h14" data-nivel="esencial" type="button">Esencial</button>
+<button class="on" data-i18n="h15" data-nivel="completo" type="button">A fondo</button>
+</div>
+<button aria-controls="nav" aria-expanded="false" class="menu-btn" data-i18n="h16" id="menuBtn">Salas</button>
+<div class="progreso" id="progreso"></div>
 </header>
-
 <main id="principal">
-
 <!-- ============ PORTADA ============ -->
 <section class="hero" id="inicio">
-  <div class="hero-fondo" style="background-image:url(img/recreacion-fortificacion.jpg)"></div>
-  <div class="hero-in">
-    <p class="hero-pre">El Tossal de Manises · Alicante</p>
-    <h1><span class="gr">Ἄκρα Λευκή</span>Ákra Leuké</h1>
-    <p class="hero-sub">¿Fundó Amílcar Barca su «grandísima ciudad» junto a un cabo blanco de Alicante?</p>
-    <p class="hero-txt">Una tesis doctoral de tres volúmenes, contada para todos: quinientos años de búsqueda, una ciudad púnica salida de la tierra y una palabra griega que lo cambia todo.</p>
-    <div class="rutas">
-      <a class="btn btn-claro" href="#tesis" data-ruta="esencial">Ruta exprés · 10 min</a>
-      <a class="btn" href="#tesis" data-ruta="completo">Recorrido completo</a>
-      <a class="btn btn-borde" href="#veredicto">Ir al veredicto</a>
-    </div>
-  </div>
-  <p class="hero-pie">Recreación de la fortificación bárquida del Tossal de Manises. Dibujo de I. Cano (Fig. VI.68).</p>
+<div class="hero-fondo" style="background-image:url(img/recreacion-fortificacion.jpg)"></div>
+<div class="hero-in">
+<p class="hero-pre" data-i18n="h17">El Tossal de Manises · Alicante</p>
+<h1 data-i18n="h18"><span class="gr">Ἄκρα Λευκή</span>Ákra Leuké</h1>
+<p class="hero-sub" data-i18n="h19">¿Fundó Amílcar Barca su «grandísima ciudad» junto a un cabo blanco de Alicante?</p>
+<p class="hero-txt" data-i18n="h20">Una tesis doctoral de tres volúmenes, contada para todos: quinientos años de búsqueda, una ciudad púnica salida de la tierra y una palabra griega que lo cambia todo.</p>
+<div class="rutas">
+<a class="btn btn-claro" data-i18n="h21" data-ruta="esencial" href="#tesis">Ruta exprés · 10 min</a>
+<a class="btn" data-i18n="h22" data-ruta="completo" href="#tesis">Recorrido completo</a>
+<a class="btn btn-borde" data-i18n="h23" href="#veredicto">Ir al veredicto</a>
+</div>
+</div>
+<p class="hero-pie" data-i18n="h24">Recreación de la fortificación bárquida del Tossal de Manises. Dibujo de I. Cano (Fig. VI.68).</p>
 </section>
-
 <!-- ============ I. LA TESIS ============ -->
 <section class="sala" id="tesis">
-  <header class="sala-cab">
-    <span class="sala-num">I</span>
-    <div>
-      <p class="sala-pre">La tesis</p>
-      <h2>Tres tesis en una</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Hay yacimientos que cambian poco de interpretación. El Tossal de Manises no es uno de ellos.</p>
-    <p>En cinco siglos ha sido la colonia Ilici, la Lucentum romana, la ciudad de Amílcar Barca, un poblado ibérico sin nombre, otra vez Lucentum… y ahora, de nuevo, quizá Ákra Leuké.</p>
-    <p>Manuel H. Olcina Doménech, director del MARQ y responsable de su investigación desde los años noventa, se propuso entender <em>por qué</em> ha cambiado tanto. Y responder a una pregunta que nadie había abordado de forma integral.</p>
-  </div>
-
-  <div class="minuto">
-    <h3>La tesis en un minuto</h3>
-    <ol class="claves" id="claves">
-      <li><b>Primero hubo una ciudad púnica.</b> Sobre la colina no había nada hasta que, a finales del siglo III a. C., la familia Barca levantó una ciudad nueva, planificada y fuertemente fortificada.</li>
-      <li><b>Su historia es la de un péndulo.</b> La identidad del yacimiento ha dependido más de las ideas de cada época que de la arqueología: orgullo local, hipercrítica académica, especulación urbanística.</li>
-      <li><b>Un error de copista inventado.</b> Livio escribió <i>Castrum Altum</i>; la corrección moderna <i>Album</i> («blanco») confundió durante siglos dos lugares distintos.</li>
-      <li><b>Ákra Leuké significa «Cabo Blanco».</b> Si es un cabo, la ciudad estaba en la costa. Y el cabo más ajustado es el de la Huerta, junto al Tossal.</li>
-      <li><b>Probable, no demostrado.</b> Sin una inscripción no hay certeza absoluta. Pero se acumulan aquí más razones que en ningún otro lugar propuesto.</li>
-    </ol>
-  </div>
-
-  <div class="txt afondo">
-    <p>La tesis se defendió el 25 de abril de 2023, dirigida por Lorenzo Abad Casal. El tribunal lo formaron Carmen Irles Vicente, José Miguel Noguera Celdrán y Eduardo Ferrer Albelda.</p>
-    <p>El MARQ la publicó en 2024 como número 16 de su Serie Mayor, en tres volúmenes. En el prólogo, Lorenzo Abad advierte que dentro del libro no hay una tesis sino tres: la de la ciudad púnica, la del estudio toponímico y la de la historia del yacimiento.</p>
-  </div>
-
-  <h3 class="tit-bloque">Mapa de la obra</h3>
-  <p class="ayuda">Pulsa un capítulo para ver de qué trata.</p>
-  <div class="obra" id="obra"></div>
+<header class="sala-cab">
+<span class="sala-num">I</span>
+<div>
+<p class="sala-pre" data-i18n="h25">La tesis</p>
+<h2 data-i18n="h26">Tres tesis en una</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h27">Hay yacimientos que cambian poco de interpretación. El Tossal de Manises no es uno de ellos.</p>
+<p data-i18n="h28">En cinco siglos ha sido la colonia Ilici, la Lucentum romana, la ciudad de Amílcar Barca, un poblado ibérico sin nombre, otra vez Lucentum… y ahora, de nuevo, quizá Ákra Leuké.</p>
+<p data-i18n="h29">Manuel H. Olcina Doménech, director del MARQ y responsable de su investigación desde los años noventa, se propuso entender <em>por qué</em> ha cambiado tanto. Y responder a una pregunta que nadie había abordado de forma integral.</p>
+</div>
+<div class="minuto">
+<h3 data-i18n="h30">La tesis en un minuto</h3>
+<ol class="claves" id="claves">
+<li data-i18n="h31"><b>Primero hubo una ciudad púnica.</b> Sobre la colina no había nada hasta que, a finales del siglo III a. C., la familia Barca levantó una ciudad nueva, planificada y fuertemente fortificada.</li>
+<li data-i18n="h32"><b>Su historia es la de un péndulo.</b> La identidad del yacimiento ha dependido más de las ideas de cada época que de la arqueología: orgullo local, hipercrítica académica, especulación urbanística.</li>
+<li data-i18n="h33"><b>Un error de copista inventado.</b> Livio escribió <i>Castrum Altum</i>; la corrección moderna <i>Album</i> («blanco») confundió durante siglos dos lugares distintos.</li>
+<li data-i18n="h34"><b>Ákra Leuké significa «Cabo Blanco».</b> Si es un cabo, la ciudad estaba en la costa. Y el cabo más ajustado es el de la Huerta, junto al Tossal.</li>
+<li data-i18n="h35"><b>Probable, no demostrado.</b> Sin una inscripción no hay certeza absoluta. Pero se acumulan aquí más razones que en ningún otro lugar propuesto.</li>
+</ol>
+</div>
+<div class="txt afondo">
+<p data-i18n="h36">La tesis se defendió el 25 de abril de 2023, dirigida por Lorenzo Abad Casal. El tribunal lo formaron Carmen Irles Vicente, José Miguel Noguera Celdrán y Eduardo Ferrer Albelda.</p>
+<p data-i18n="h37">El MARQ la publicó en 2024 como número 16 de su Serie Mayor, en tres volúmenes. En el prólogo, Lorenzo Abad advierte que dentro del libro no hay una tesis sino tres: la de la ciudad púnica, la del estudio toponímico y la de la historia del yacimiento.</p>
+</div>
+<h3 class="tit-bloque" data-i18n="h38">Mapa de la obra</h3>
+<p class="ayuda" data-i18n="h39">Pulsa un capítulo para ver de qué trata.</p>
+<div class="obra" id="obra"></div>
 </section>
-
 <!-- ============ II. EL LUGAR ============ -->
 <section class="sala" id="lugar">
-  <header class="sala-cab">
-    <span class="sala-num">II</span>
-    <div>
-      <p class="sala-pre">El lugar</p>
-      <h2>Una colina, una laguna y un cabo</h2>
-    </div>
-  </header>
-
-  <div class="dos">
-    <div class="txt">
-      <p class="entrada">El Tossal de Manises es una colina de apenas 38 metros, a 4,3 km del centro de Alicante.</p>
-      <p>Se alza en el fondo de la bahía de la Albufereta, abierta al sur, de unos dos kilómetros de largo y 800 metros de profundidad. La cierra por el noreste el Cabo de la Huerta, o d'Alcodre.</p>
-      <p>Al pie de la colina había una laguna litoral, la Albufereta, comunicada con el mar en época ibérica y romana. Tenía agua dulce y embarcaderos para barcazas; los barcos grandes fondeaban en la bahía.</p>
-      <p>En la Edad Moderna era una charca insalubre, foco de fiebres. Se desecó definitivamente en 1928.</p>
-    </div>
-    <div class="datos">
-      <div class="dato"><span>37,88 m</span>altura del Tossal</div>
-      <div class="dato"><span>69 m</span>máxima del Cabo de la Huerta</div>
-      <div class="dato"><span>2,2–2,5 ha</span>superficie amurallada</div>
-      <div class="dato"><span>50 km</span>de costa a la vista, de Santa Pola a la Serra Gelada</div>
-    </div>
-  </div>
-
-  <figure class="comparador" id="comparador">
-    <div class="comp-caja">
-      <img src="img/albufereta-hoy.jpg" alt="La Albufereta y el Cabo de la Huerta hoy, urbanizados" loading="lazy">
-      <div class="comp-antes"><img src="img/albufereta-1943.jpg" alt="La Albufereta y el Cabo de la Huerta en 1943, sin edificar" loading="lazy"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Desliza para comparar 1943 y hoy">
-      <span class="comp-et izq">1943</span><span class="comp-et der">Hoy</span>
-    </div>
-    <figcaption>Desliza: la misma vista desde la Serra Grossa en 1943 y hoy (Figs. II.5 y II.6). Hoy resultaría difícil reconocer que es el mismo lugar.</figcaption>
-  </figure>
-
-  <div class="txt">
-    <h3>Una ciudad con forma de hacha</h3>
-    <p>La topografía manda. El recinto amurallado rodea la parte alta de la ladera que baja hacia el sureste y una pequeña elevación delante de ella, que forma el «mango».</p>
-    <p>Dejar fuera esa pequeña loma habría dado a un enemigo una plataforma perfecta para el asedio. Por eso se incluyó. La silueta de hacha ya se reconoce en la fotografía aérea de 1929, antes de cualquier excavación.</p>
-  </div>
-
-  <div class="galeria-fila">
-    <figure><img src="img/vuelo-ruiz-alda-1929.jpg" alt="Fotografía aérea de 1929 del Tossal" loading="lazy" data-fig="vuelo-ruiz-alda-1929"><figcaption>1929. Vuelo Ruiz de Alda.</figcaption></figure>
-    <figure><img src="img/unidades-topograficas.jpg" alt="Modelo topográfico con las unidades A y B" loading="lazy" data-fig="unidades-topograficas"><figcaption>Las dos unidades topográficas (A y B).</figcaption></figure>
-    <figure><img src="img/vuelo-1956.jpg" alt="Fotografía aérea de 1956 de la bahía de la Albufereta" loading="lazy" data-fig="vuelo-1956"><figcaption>1956. La bahía de la Albufereta.</figcaption></figure>
-  </div>
-
-  <div class="txt afondo">
-    <h3>Un fondeadero con historia</h3>
-    <p>El Cabo de la Huerta protege la bahía de los temporales de levante, pero los vientos del sur y del suroeste podían convertirla en una trampa para los barcos fondeados.</p>
-    <p>Aun así, se usó como fondeadero en todas las épocas. En 1706 la flota aliada fondeó en el cabo y se avitualló en el «puerto de la Albufera». En 1828 un diccionario geográfico afirma que allí podían fondear embarcaciones de todos los portes.</p>
-    <p>Desde la Albufereta se llegaba por el valle del Vinalopó al gran camino que unía la costa con el Alto Guadalquivir: la vía Heraklea o «Camino de Aníbal». Y por el puerto de Benifallim, a las comarcas interiores de la montaña alicantina.</p>
-  </div>
-
-  <figure class="panorama">
-    <div class="pano-caja" tabindex="0" aria-label="Panorámica de 360 grados desde la cumbre del Tossal; desplázala horizontalmente"><img src="img/panoramica-360.jpg" alt="Panorámica de 360 grados desde la cumbre del Tossal de Manises en 1994" loading="lazy"></div>
-    <figcaption>Panorámica de 360° desde la cumbre del Tossal en 1994 (Fig. VI.238). Desplázala: el cabo de Santa Pola, la Serra Gelada, la sierra tras la que se esconde La Serreta y el valle del Vinalopó.</figcaption>
-  </figure>
+<header class="sala-cab">
+<span class="sala-num">II</span>
+<div>
+<p class="sala-pre" data-i18n="h40">El lugar</p>
+<h2 data-i18n="h41">Una colina, una laguna y un cabo</h2>
+</div>
+</header>
+<div class="dos">
+<div class="txt">
+<p class="entrada" data-i18n="h42">El Tossal de Manises es una colina de apenas 38 metros, a 4,3 km del centro de Alicante.</p>
+<p data-i18n="h43">Se alza en el fondo de la bahía de la Albufereta, abierta al sur, de unos dos kilómetros de largo y 800 metros de profundidad. La cierra por el noreste el Cabo de la Huerta, o d'Alcodre.</p>
+<p data-i18n="h44">Al pie de la colina había una laguna litoral, la Albufereta, comunicada con el mar en época ibérica y romana. Tenía agua dulce y embarcaderos para barcazas; los barcos grandes fondeaban en la bahía.</p>
+<p data-i18n="h45">En la Edad Moderna era una charca insalubre, foco de fiebres. Se desecó definitivamente en 1928.</p>
+</div>
+<div class="datos">
+<div class="dato" data-i18n="h46"><span>37,88 m</span>altura del Tossal</div>
+<div class="dato" data-i18n="h47"><span>69 m</span>máxima del Cabo de la Huerta</div>
+<div class="dato" data-i18n="h48"><span>2,2–2,5 ha</span>superficie amurallada</div>
+<div class="dato" data-i18n="h49"><span>50 km</span>de costa a la vista, de Santa Pola a la Serra Gelada</div>
+</div>
+</div>
+<figure class="comparador" id="comparador">
+<div class="comp-caja">
+<img alt="La Albufereta y el Cabo de la Huerta hoy, urbanizados" data-i18n-a="alt:a4" loading="lazy" src="img/albufereta-hoy.jpg"/>
+<div class="comp-antes"><img alt="La Albufereta y el Cabo de la Huerta en 1943, sin edificar" data-i18n-a="alt:a5" loading="lazy" src="img/albufereta-1943.jpg"/></div>
+<input aria-label="Desliza para comparar 1943 y hoy" data-i18n-a="aria-label:a6" max="100" min="0" type="range" value="50"/>
+<span class="comp-et izq">1943</span><span class="comp-et der" data-i18n="h50">Hoy</span>
+</div>
+<figcaption data-i18n="h51">Desliza: la misma vista desde la Serra Grossa en 1943 y hoy (Figs. II.5 y II.6). Hoy resultaría difícil reconocer que es el mismo lugar.</figcaption>
+</figure>
+<div class="txt">
+<h3 data-i18n="h52">Una ciudad con forma de hacha</h3>
+<p data-i18n="h53">La topografía manda. El recinto amurallado rodea la parte alta de la ladera que baja hacia el sureste y una pequeña elevación delante de ella, que forma el «mango».</p>
+<p data-i18n="h54">Dejar fuera esa pequeña loma habría dado a un enemigo una plataforma perfecta para el asedio. Por eso se incluyó. La silueta de hacha ya se reconoce en la fotografía aérea de 1929, antes de cualquier excavación.</p>
+</div>
+<div class="galeria-fila">
+<figure><img alt="Fotografía aérea de 1929 del Tossal" data-fig="vuelo-ruiz-alda-1929" data-i18n-a="alt:a7" loading="lazy" src="img/vuelo-ruiz-alda-1929.jpg"/><figcaption data-i18n="h55">1929. Vuelo Ruiz de Alda.</figcaption></figure>
+<figure><img alt="Modelo topográfico con las unidades A y B" data-fig="unidades-topograficas" data-i18n-a="alt:a8" loading="lazy" src="img/unidades-topograficas.jpg"/><figcaption data-i18n="h56">Las dos unidades topográficas (A y B).</figcaption></figure>
+<figure><img alt="Fotografía aérea de 1956 de la bahía de la Albufereta" data-fig="vuelo-1956" data-i18n-a="alt:a9" loading="lazy" src="img/vuelo-1956.jpg"/><figcaption data-i18n="h57">1956. La bahía de la Albufereta.</figcaption></figure>
+</div>
+<div class="txt afondo">
+<h3 data-i18n="h58">Un fondeadero con historia</h3>
+<p data-i18n="h59">El Cabo de la Huerta protege la bahía de los temporales de levante, pero los vientos del sur y del suroeste podían convertirla en una trampa para los barcos fondeados.</p>
+<p data-i18n="h60">Aun así, se usó como fondeadero en todas las épocas. En 1706 la flota aliada fondeó en el cabo y se avitualló en el «puerto de la Albufera». En 1828 un diccionario geográfico afirma que allí podían fondear embarcaciones de todos los portes.</p>
+<p data-i18n="h61">Desde la Albufereta se llegaba por el valle del Vinalopó al gran camino que unía la costa con el Alto Guadalquivir: la vía Heraklea o «Camino de Aníbal». Y por el puerto de Benifallim, a las comarcas interiores de la montaña alicantina.</p>
+</div>
+<figure class="panorama">
+<div aria-label="Panorámica de 360 grados desde la cumbre del Tossal; desplázala horizontalmente" class="pano-caja" data-i18n-a="aria-label:a10" tabindex="0"><img alt="Panorámica de 360 grados desde la cumbre del Tossal de Manises en 1994" data-i18n-a="alt:a11" loading="lazy" src="img/panoramica-360.jpg"/></div>
+<figcaption data-i18n="h62">Panorámica de 360° desde la cumbre del Tossal en 1994 (Fig. VI.238). Desplázala: el cabo de Santa Pola, la Serra Gelada, la sierra tras la que se esconde La Serreta y el valle del Vinalopó.</figcaption>
+</figure>
 </section>
-
 <!-- ============ III. LOS NOMBRES ============ -->
 <section class="sala" id="nombres">
-  <header class="sala-cab">
-    <span class="sala-num">III</span>
-    <div>
-      <p class="sala-pre">Los nombres</p>
-      <h2>Seis maneras de decir Lucentum</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Los autores antiguos y las inscripciones no se ponen de acuerdo en el nombre de la ciudad romana.</p>
-    <p>El autor ha ido a buscar cada forma a los códices medievales originales, no a las ediciones modernas. Pulsa cada tarjeta.</p>
-  </div>
-  <div class="tarjetas" id="nombresGrid"></div>
-
-  <div class="dos">
-    <div class="txt">
-      <h3>«La brillante»</h3>
-      <p>El nombre no procede de ninguna palabra ibérica: es latino y deriva del verbo <i>lucere</i>, «brillar, lucir». Lucentum o Lucentes sería «la brillante, la resplandeciente».</p>
-      <p>Para el autor podría ser la traducción latina de un nombre griego, el que recoge Diodoro, que a su vez vertería un topónimo semita. Del cabo blanco a la ciudad brillante.</p>
-      <h3>De Lucentum a Alacant</h3>
-      <p>El nombre sobrevivió. En el Pacto de Teodomiro (713) aparece como <i>Lqnt</i>, y de ahí vienen Laqant, Alacant y Alicante. Las consonantes de LuCeNTum y LaQaNT son las mismas.</p>
-    </div>
-    <div class="txt">
-      <figure class="fig-peq"><img src="img/inscripcion-astranio.jpg" alt="Inscripción de Publio Astranio Venusto" loading="lazy" data-fig="inscripcion-astranio"><figcaption>Lápida de Publio Astranio Venusto: LVCENTIS (Fig. IV.8).</figcaption></figure>
-    </div>
-  </div>
-
-  <div class="txt afondo">
-    <h3>Ni Lucentum ni Ákra Leuké: dos ciudades distintas</h3>
-    <p>El autor insiste en que no se debe hablar de la «muralla púnica de Lucentum» ni de la «necrópolis islámica de Lucentum». La ciudad romana es solo una fase: no evoluciona de la púnica, son realidades distintas. Por eso propone llamar al yacimiento Tossal de Manises – Ákra Leuké para la etapa prerromana.</p>
-    <h3>Lucentum solo hay uno</h3>
-    <p>Se ha dicho que existió otro Lucentum en el Piamonte. El autor lo desmonta: es Lucento, una aldea medieval a 2,5 km de Turín citada por primera vez en 1227, que los documentos latinos transcribieron como Lucentum. Hoy es el barrio donde está el estadio de la Juventus.</p>
-    <h3>Los nombres del entorno</h3>
-    <p><b>Tossal de Manises</b> es el nombre tradicional de la colina, documentado ya en el siglo XVII. <i>Tossal</i> es una elevación poco destacada; <i>manises</i>, plural de <i>manisa</i>, ‘azulejo’. Sería la «colina de los tiestos», por la cerámica que asomaba en superficie. Lumiares llamaba a su cima «el Baluartet».</p>
-    <p><b>Cabo de la Huerta</b> es moderno: se fijó desde el siglo XVI, cuando la huerta llegó hasta las cercanías del cabo.</p>
-    <p><b>Alcodre o Alcodra</b>, su otro nombre, no alude a la huerta, como se pensaba, sino a los humedales de los alrededores, como la propia Albufereta.</p>
-    <p>¿Tuvo el cabo un nombre anterior? En la crónica de Roger de Howden, que describe la ruta de la flota inglesa de la Tercera Cruzada en 1190 entre Cartagena y Denia, aparece una lengua de tierra «arenosa» que entra en el mar llamada <b>Alascerat</b>. Por la descripción, solo puede ser el Cabo de la Huerta o el de Cervera; el autor se inclina por el primero.</p>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">III</span>
+<div>
+<p class="sala-pre" data-i18n="h63">Los nombres</p>
+<h2 data-i18n="h64">Seis maneras de decir Lucentum</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h65">Los autores antiguos y las inscripciones no se ponen de acuerdo en el nombre de la ciudad romana.</p>
+<p data-i18n="h66">El autor ha ido a buscar cada forma a los códices medievales originales, no a las ediciones modernas. Pulsa cada tarjeta.</p>
+</div>
+<div class="tarjetas" id="nombresGrid"></div>
+<div class="dos">
+<div class="txt">
+<h3 data-i18n="h67">«La brillante»</h3>
+<p data-i18n="h68">El nombre no procede de ninguna palabra ibérica: es latino y deriva del verbo <i>lucere</i>, «brillar, lucir». Lucentum o Lucentes sería «la brillante, la resplandeciente».</p>
+<p data-i18n="h69">Para el autor podría ser la traducción latina de un nombre griego, el que recoge Diodoro, que a su vez vertería un topónimo semita. Del cabo blanco a la ciudad brillante.</p>
+<h3 data-i18n="h70">De Lucentum a Alacant</h3>
+<p data-i18n="h71">El nombre sobrevivió. En el Pacto de Teodomiro (713) aparece como <i>Lqnt</i>, y de ahí vienen Laqant, Alacant y Alicante. Las consonantes de LuCeNTum y LaQaNT son las mismas.</p>
+</div>
+<div class="txt">
+<figure class="fig-peq"><img alt="Inscripción de Publio Astranio Venusto" data-fig="inscripcion-astranio" data-i18n-a="alt:a12" loading="lazy" src="img/inscripcion-astranio.jpg"/><figcaption data-i18n="h72">Lápida de Publio Astranio Venusto: LVCENTIS (Fig. IV.8).</figcaption></figure>
+</div>
+</div>
+<div class="txt afondo">
+<h3 data-i18n="h73">Ni Lucentum ni Ákra Leuké: dos ciudades distintas</h3>
+<p data-i18n="h74">El autor insiste en que no se debe hablar de la «muralla púnica de Lucentum» ni de la «necrópolis islámica de Lucentum». La ciudad romana es solo una fase: no evoluciona de la púnica, son realidades distintas. Por eso propone llamar al yacimiento Tossal de Manises – Ákra Leuké para la etapa prerromana.</p>
+<h3 data-i18n="h75">Lucentum solo hay uno</h3>
+<p data-i18n="h76">Se ha dicho que existió otro Lucentum en el Piamonte. El autor lo desmonta: es Lucento, una aldea medieval a 2,5 km de Turín citada por primera vez en 1227, que los documentos latinos transcribieron como Lucentum. Hoy es el barrio donde está el estadio de la Juventus.</p>
+<h3 data-i18n="h77">Los nombres del entorno</h3>
+<p data-i18n="h78"><b>Tossal de Manises</b> es el nombre tradicional de la colina, documentado ya en el siglo XVII. <i>Tossal</i> es una elevación poco destacada; <i>manises</i>, plural de <i>manisa</i>, ‘azulejo’. Sería la «colina de los tiestos», por la cerámica que asomaba en superficie. Lumiares llamaba a su cima «el Baluartet».</p>
+<p data-i18n="h79"><b>Cabo de la Huerta</b> es moderno: se fijó desde el siglo XVI, cuando la huerta llegó hasta las cercanías del cabo.</p>
+<p data-i18n="h80"><b>Alcodre o Alcodra</b>, su otro nombre, no alude a la huerta, como se pensaba, sino a los humedales de los alrededores, como la propia Albufereta.</p>
+<p data-i18n="h81">¿Tuvo el cabo un nombre anterior? En la crónica de Roger de Howden, que describe la ruta de la flota inglesa de la Tercera Cruzada en 1190 entre Cartagena y Denia, aparece una lengua de tierra «arenosa» que entra en el mar llamada <b>Alascerat</b>. Por la descripción, solo puede ser el Cabo de la Huerta o el de Cervera; el autor se inclina por el primero.</p>
+</div>
 </section>
-
 <!-- ============ IV. LA INVESTIGACIÓN ============ -->
 <section class="sala" id="investigacion">
-  <header class="sala-cab">
-    <span class="sala-num">IV</span>
-    <div>
-      <p class="sala-pre">Historia de la investigación</p>
-      <h2>Quinientos años de búsqueda</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Hasta finales del siglo XX, la historia del Tossal se caracterizó más por la indiferencia que por el interés.</p>
-    <p>Tuvo dos momentos de brillo que se apagaron pronto: el del conde de Lumiares, que acertó con el nombre romano, y el de los años treinta, cuando se le atribuyó la fundación de Amílcar.</p>
-    <p>Y estuvo a punto de desaparecer bajo bloques de apartamentos, justo cuando se había quedado sin nombre.</p>
-  </div>
-
-  <h3 class="tit-bloque">El péndulo de las identidades</h3>
-  <p class="ayuda">Qué se creía que era el Tossal (y dónde estaba Lucentum) en cada época. Esquema interpretativo elaborado a partir de la tesis.</p>
-  <div class="pendulo" id="pendulo"></div>
-
-  <h3 class="tit-bloque">Cronología de la investigación</h3>
-  <div class="filtros" id="filtrosEra"></div>
-  <ol class="crono" id="crono"></ol>
-
-  <div class="caja-destacada afondo">
-    <h3>Una paradoja</h3>
-    <p>Mientras la investigación lo consideraba un poblado ibérico anónimo, para la Administración nunca dejó de ser «Zona Arqueológica de Lucentum». Mejor así, comenta el autor: cuando en los años noventa recuperó su verdadero nombre, no hubo que cambiar nada jurídicamente.</p>
-    <p>Y otra: la identidad romana no se recuperó investigando el propio Tossal, sino por descarte, cuando las excavaciones de Benalúa mostraron una ocupación tardía.</p>
-  </div>
-
-  <div class="galeria-fila">
-    <figure><img src="img/termas-muralla-1994.jpg" alt="Termas de la Muralla en 1994" loading="lazy" data-fig="termas-muralla-1994"><figcaption>Termas de la Muralla, 1994.</figcaption></figure>
-    <figure><img src="img/termas-muralla-1998.jpg" alt="Termas de la Muralla en 1998" loading="lazy" data-fig="termas-muralla-1998"><figcaption>Las mismas termas en 1998.</figcaption></figure>
-    <figure><img src="img/calle-popilio-recreacion.jpg" alt="Recreación de la calle de Popilio" loading="lazy" data-fig="calle-popilio-recreacion"><figcaption>Recreación de la calle de Popilio.</figcaption></figure>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">IV</span>
+<div>
+<p class="sala-pre" data-i18n="h82">Historia de la investigación</p>
+<h2 data-i18n="h83">Quinientos años de búsqueda</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h84">Hasta finales del siglo XX, la historia del Tossal se caracterizó más por la indiferencia que por el interés.</p>
+<p data-i18n="h85">Tuvo dos momentos de brillo que se apagaron pronto: el del conde de Lumiares, que acertó con el nombre romano, y el de los años treinta, cuando se le atribuyó la fundación de Amílcar.</p>
+<p data-i18n="h86">Y estuvo a punto de desaparecer bajo bloques de apartamentos, justo cuando se había quedado sin nombre.</p>
+</div>
+<h3 class="tit-bloque" data-i18n="h87">El péndulo de las identidades</h3>
+<p class="ayuda" data-i18n="h88">Qué se creía que era el Tossal (y dónde estaba Lucentum) en cada época. Esquema interpretativo elaborado a partir de la tesis.</p>
+<div class="pendulo" id="pendulo"></div>
+<h3 class="tit-bloque" data-i18n="h89">Cronología de la investigación</h3>
+<div class="filtros" id="filtrosEra"></div>
+<ol class="crono" id="crono"></ol>
+<div class="caja-destacada afondo">
+<h3 data-i18n="h90">Una paradoja</h3>
+<p data-i18n="h91">Mientras la investigación lo consideraba un poblado ibérico anónimo, para la Administración nunca dejó de ser «Zona Arqueológica de Lucentum». Mejor así, comenta el autor: cuando en los años noventa recuperó su verdadero nombre, no hubo que cambiar nada jurídicamente.</p>
+<p data-i18n="h92">Y otra: la identidad romana no se recuperó investigando el propio Tossal, sino por descarte, cuando las excavaciones de Benalúa mostraron una ocupación tardía.</p>
+</div>
+<div class="galeria-fila">
+<figure><img alt="Termas de la Muralla en 1994" data-fig="termas-muralla-1994" data-i18n-a="alt:a13" loading="lazy" src="img/termas-muralla-1994.jpg"/><figcaption data-i18n="h93">Termas de la Muralla, 1994.</figcaption></figure>
+<figure><img alt="Termas de la Muralla en 1998" data-fig="termas-muralla-1998" data-i18n-a="alt:a14" loading="lazy" src="img/termas-muralla-1998.jpg"/><figcaption data-i18n="h94">Las mismas termas en 1998.</figcaption></figure>
+<figure><img alt="Recreación de la calle de Popilio" data-fig="calle-popilio-recreacion" data-i18n-a="alt:a15" loading="lazy" src="img/calle-popilio-recreacion.jpg"/><figcaption data-i18n="h95">Recreación de la calle de Popilio.</figcaption></figure>
+</div>
 </section>
-
 <!-- ============ V. LA CIUDAD PÚNICA ============ -->
 <section class="sala" id="ciudad">
-  <header class="sala-cab">
-    <span class="sala-num">V</span>
-    <div>
-      <p class="sala-pre">La etapa prerromana</p>
-      <h2>Una ciudad bárquida</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Cuando empezó a investigar, el autor esperaba confirmar lo que decía Llobregat: un poblado ibérico del siglo IV a. C. con influencias púnicas.</p>
-    <p>Las excavaciones de los años noventa lo cambiaron todo. Bajo los edificios más antiguos solo hay una capa de tierra negra natural, sin restos humanos. La colina estaba vacía.</p>
-    <p>Sobre ella, a finales del siglo III a. C., alguien levantó de una vez una ciudad planificada y muy bien defendida. Su vida duró apenas treinta años.</p>
-  </div>
-
-  <h3 class="tit-bloque">Explora la ciudad</h3>
-  <p class="ayuda">Elige un elemento. En el nivel «A fondo» verás también el razonamiento del autor.</p>
-  <div class="explora" id="explora">
-    <div class="explora-lista" role="tablist" id="exploraLista"></div>
-    <div class="explora-panel" id="exploraPanel" role="tabpanel" aria-live="polite"></div>
-  </div>
-
-  <h3 class="tit-bloque">Las fases de la colina</h3>
-  <div class="fases" id="fases"></div>
-
-  <div class="dos afondo">
-    <div class="txt">
-      <h3>El vecino: el Tossal de les Basses</h3>
-      <p>Al otro lado de la Albufereta existió entre los siglos V y III a. C. un poblado ibérico amurallado de unas 3,5 ha, con embarcadero, alfares y talleres donde se trataba plata traída, probablemente, de Cartagena.</p>
-      <p>Allí aparecieron tres barquitos de terracota; uno es una birreme de guerra púnica. Sugieren un santuario de navegantes y prueban que la flota cartaginesa conocía bien esta bahía antes de los Barca.</p>
-      <p>El poblado se abandona en el siglo III a. C. Entonces surge, en la colina de enfrente, más alta y más fácil de defender, la ciudad bárquida.</p>
-    </div>
-    <figure class="fig-peq"><img src="img/birreme.jpg" alt="Birreme púnica de terracota" loading="lazy" data-fig="birreme"><figcaption>Birreme de terracota del Tossal de les Basses (Fig. VI.236).</figcaption></figure>
-  </div>
-
-  <div class="dos afondo">
-    <div class="txt">
-      <h3>Y después: el castellum y Lucentum</h3>
-      <p>Tras la destrucción, la colina queda vacía durante el siglo II a. C. En las guerras sertorianas se levanta una nueva muralla, con torres de sillería, sobre el trazado de la antigua; en la guerra entre César y Pompeyo se añaden un gran bastión y una puerta militar.</p>
-      <p>Con Augusto nace el municipio de Lucentum, con un viario nuevo que no sigue las calles púnicas, salvo una. Tuvo foro con un templo que quizá sirvió también de curia, dos termas, casas como la Domus del Peristilo y tiendas en la calle de Popilio.</p>
-      <p>No tenía acueducto: se abastecía de cisternas, dieciséis romanas. Era una ciudad pequeña, de unas 2,5 ha, pero una verdadera ciudad romana.</p>
-      <p>Entra en crisis desde finales del siglo I d. C. No la arruinaron invasiones bárbaras, como se creyó, sino su debilidad económica frente a Ilici y Allon. Desde el siglo III sus ruinas se usan como cantera.</p>
-    </div>
-    <figure class="fig-peq"><img src="img/foro-reconstruccion.jpg" alt="Reconstrucción del foro de Lucentum" loading="lazy" data-fig="foro-reconstruccion"><figcaption>El foro de Lucentum reconstruido (Fig. V.214).</figcaption></figure>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">V</span>
+<div>
+<p class="sala-pre" data-i18n="h96">La etapa prerromana</p>
+<h2 data-i18n="h97">Una ciudad bárquida</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h98">Cuando empezó a investigar, el autor esperaba confirmar lo que decía Llobregat: un poblado ibérico del siglo IV a. C. con influencias púnicas.</p>
+<p data-i18n="h99">Las excavaciones de los años noventa lo cambiaron todo. Bajo los edificios más antiguos solo hay una capa de tierra negra natural, sin restos humanos. La colina estaba vacía.</p>
+<p data-i18n="h100">Sobre ella, a finales del siglo III a. C., alguien levantó de una vez una ciudad planificada y muy bien defendida. Su vida duró apenas treinta años.</p>
+</div>
+<h3 class="tit-bloque" data-i18n="h101">Explora la ciudad</h3>
+<p class="ayuda" data-i18n="h102">Elige un elemento. En el nivel «A fondo» verás también el razonamiento del autor.</p>
+<div class="explora" id="explora">
+<div class="explora-lista" id="exploraLista" role="tablist"></div>
+<div aria-live="polite" class="explora-panel" id="exploraPanel" role="tabpanel"></div>
+</div>
+<h3 class="tit-bloque" data-i18n="h103">Las fases de la colina</h3>
+<div class="fases" id="fases"></div>
+<div class="dos afondo">
+<div class="txt">
+<h3 data-i18n="h104">El vecino: el Tossal de les Basses</h3>
+<p data-i18n="h105">Al otro lado de la Albufereta existió entre los siglos V y III a. C. un poblado ibérico amurallado de unas 3,5 ha, con embarcadero, alfares y talleres donde se trataba plata traída, probablemente, de Cartagena.</p>
+<p data-i18n="h106">Allí aparecieron tres barquitos de terracota; uno es una birreme de guerra púnica. Sugieren un santuario de navegantes y prueban que la flota cartaginesa conocía bien esta bahía antes de los Barca.</p>
+<p data-i18n="h107">El poblado se abandona en el siglo III a. C. Entonces surge, en la colina de enfrente, más alta y más fácil de defender, la ciudad bárquida.</p>
+</div>
+<figure class="fig-peq"><img alt="Birreme púnica de terracota" data-fig="birreme" data-i18n-a="alt:a16" loading="lazy" src="img/birreme.jpg"/><figcaption data-i18n="h108">Birreme de terracota del Tossal de les Basses (Fig. VI.236).</figcaption></figure>
+</div>
+<div class="dos afondo">
+<div class="txt">
+<h3 data-i18n="h109">Y después: el castellum y Lucentum</h3>
+<p data-i18n="h110">Tras la destrucción, la colina queda vacía durante el siglo II a. C. En las guerras sertorianas se levanta una nueva muralla, con torres de sillería, sobre el trazado de la antigua; en la guerra entre César y Pompeyo se añaden un gran bastión y una puerta militar.</p>
+<p data-i18n="h111">Con Augusto nace el municipio de Lucentum, con un viario nuevo que no sigue las calles púnicas, salvo una. Tuvo foro con un templo que quizá sirvió también de curia, dos termas, casas como la Domus del Peristilo y tiendas en la calle de Popilio.</p>
+<p data-i18n="h112">No tenía acueducto: se abastecía de cisternas, dieciséis romanas. Era una ciudad pequeña, de unas 2,5 ha, pero una verdadera ciudad romana.</p>
+<p data-i18n="h113">Entra en crisis desde finales del siglo I d. C. No la arruinaron invasiones bárbaras, como se creyó, sino su debilidad económica frente a Ilici y Allon. Desde el siglo III sus ruinas se usan como cantera.</p>
+</div>
+<figure class="fig-peq"><img alt="Reconstrucción del foro de Lucentum" data-fig="foro-reconstruccion" data-i18n-a="alt:a17" loading="lazy" src="img/foro-reconstruccion.jpg"/><figcaption data-i18n="h114">El foro de Lucentum reconstruido (Fig. V.214).</figcaption></figure>
+</div>
 </section>
-
 <!-- ============ VI. EXCAVAR LA CIUDAD ============ -->
 <section class="sala" id="excavacion">
-  <header class="sala-cab">
-    <span class="sala-num">VI</span>
-    <div>
-      <p class="sala-pre">El yacimiento a fondo</p>
-      <h2>Excavar la ciudad bárquida</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Esta sala baja a la trinchera: la muralla tramo a tramo, las calles y los siete barrios, los preparativos para la guerra, el día del incendio y la cerámica que permite fecharlo todo.</p>
-    <p>Es el resultado de casi treinta años de campañas, desde 1990 hasta 2020, registradas unidad estratigráfica a unidad estratigráfica. La tesis las describe en más de 150 páginas; aquí se resume lo esencial de cada parte.</p>
-  </div>
-
-  <!-- A. Muralla -->
-  <h3 class="tit-bloque">1 · Recorre la muralla</h3>
-  <p class="ayuda">De la ladera noroeste al frente oriental. Elige un tramo, una torre o un elemento.</p>
-  <div class="explora" id="muralla">
-    <div class="explora-lista" role="tablist" id="murallaLista" aria-label="Tramos y torres de la muralla"></div>
-    <div class="explora-panel" id="murallaPanel" role="tabpanel" aria-live="polite"></div>
-  </div>
-  <div class="claves-mur" id="murallaClaves"></div>
-
-  <div class="galeria-fila afondo">
-    <figure><img src="img/torres-pisos.jpg" alt="Reconstrucción de los pisos de una torre hueca" loading="lazy" data-fig="torres-pisos"><figcaption>Los pisos de las torres huecas (Fig. VI.59).</figcaption></figure>
-    <figure><img src="img/milagrosa-esquema.jpg" alt="Esquema de la muralla púnica de Cartagena" loading="lazy" data-fig="milagrosa-esquema"><figcaption>El mismo esquema en Cartagena (Fig. VI.62a).</figcaption></figure>
-    <figure><img src="img/seccion-fortificacion.jpg" alt="Sección reconstruida de la fortificación" loading="lazy" data-fig="seccion-fortificacion"><figcaption>Muralla, muro intermedio y antemural (Fig. VI.66).</figcaption></figure>
-  </div>
-
-  <!-- B. Barrios -->
-  <h3 class="tit-bloque">2 · Calles y barrios</h3>
-  <div class="txt">
-    <p>En cuanto se levantó la muralla, sin pausa, se urbanizó el interior. Las cabañas de los constructores se desmontaron y se trazaron dos calles y siete barrios.</p>
-    <p>En el centro, las casas se alinean a las calles. En el sureste, junto a la muralla, no hay calles: los barrios se abren a grandes espacios comunes.</p>
-  </div>
-  <p class="ayuda">Pulsa los puntos del plano o los nombres de debajo. Detalle del sector oriental, donde se concentra la excavación; el barrio 7 queda en la cima, más al norte (Fig. VI.134).</p>
-  <div class="plano-barrios">
-    <div class="plano-caja" id="planoCaja">
-      <img src="img/plano-urbano.jpg" alt="Detalle del plano de la ciudad bárquida: sector oriental con calles, barrios y estancias" id="planoImg">
-    </div>
-    <div class="plano-panel" id="planoPanel" aria-live="polite"></div>
-  </div>
-
-  <div class="galeria-fila afondo">
-    <figure><img src="img/almazara.jpg" alt="Posible almazara en la estancia I" loading="lazy" data-fig="almazara"><figcaption>Almazara o lagar del barrio 3 (Fig. VI.155c).</figcaption></figure>
-    <figure><img src="img/anforas-enterradas.jpg" alt="Fosas con ánforas enterradas" loading="lazy" data-fig="anforas-enterradas"><figcaption>Ánforas enterradas en la estancia X (Fig. VI.146).</figcaption></figure>
-    <figure><img src="img/marcas-agua.jpg" alt="Alzado de la cisterna III con marcas de agua" loading="lazy" data-fig="marcas-agua"><figcaption>Las marcas del agua en la cisterna III (Fig. VI.187a).</figcaption></figure>
-  </div>
-
-  <!-- C. Guerra -->
-  <h3 class="tit-bloque">3 · Una ciudad que se prepara para la guerra</h3>
-  <div class="txt">
-    <p>En la fase II.2b, con un nuevo conflicto con Roma en el horizonte, la ciudad se reforma. Los cambios sacrifican espacio privado y común para reforzar las defensas.</p>
-  </div>
-  <div class="guerra" id="guerra"></div>
-
-  <!-- D. Fuego -->
-  <h3 class="tit-bloque">4 · El día del fuego</h3>
-  <div class="txt">
-    <p>El final fue violento. El incendio se cebó sobre todo con las casas pegadas a la muralla del sureste, donde la lucha fue más dura. El fuego y el abandono posterior sellaron los objetos donde estaban: por eso muchos se han podido reconstruir enteros.</p>
-  </div>
-  <div class="fuego" id="fuego"></div>
-
-  <!-- E. Reloj -->
-  <h3 class="tit-bloque">5 · El reloj de la cerámica</h3>
-  <div class="txt">
-    <p>¿Cómo se sabe que la ciudad duró solo unos treinta años? Por la cerámica, siempre leída dentro de la estratigrafía. Cada producción tiene unas fechas de fabricación; las que coinciden en un mismo nivel acotan cuándo se formó.</p>
-  </div>
-  <p class="ayuda">Barras: años en que se fabricó cada producción (a. C.). Pulsa una barra para leer por qué importa.</p>
-  <div class="reloj" id="reloj"></div>
-  <div class="reloj-nota" id="relojNota" aria-live="polite"></div>
-
-  <div class="caja-destacada afondo">
-    <h3>Lo que dice la cerámica</h3>
-    <p>El inicio de la ciudad queda ligado a la aparición de la campaniense A antigua. El final, a la llegada del ánfora ebusitana T-8.1.3.2, en el último decenio del siglo III a. C. Entre ambos, toda la vida de la ciudad cabe en las tres últimas décadas de ese siglo. La composición de sus conjuntos es casi idéntica a la de la Cartagena bárquida.</p>
-    <p>Hay un cabo suelto que el autor no esconde. Por convención, la campaniense A antigua empieza a fabricarse en serie hacia 225-220 a. C., unos años después de la muerte de Amílcar (229/228). Pero en la muralla púnica de La Milagrosa, en Cartagena, fechada en 228-221 a. C., ya es abundante. Para el autor, esa fecha convencional debería revisarse.</p>
-    <p>La cerámica ibérica también habla. En la fundación hay decoraciones vegetales complejas; en la destrucción aparecen por primera vez las escenas figuradas del estilo narrativo, con jinetes, emparentadas con La Serreta y Llíria.</p>
-  </div>
-
-  <div class="galeria-fila afondo">
-    <figure><img src="img/barnices-punicos.jpg" alt="Dibujo de cerámica de barniz negro púnico" loading="lazy" data-fig="barnices-punicos"><figcaption>Barniz negro púnico (Fig. VI.215).</figcaption></figure>
-    <figure><img src="img/pequenas-estampillas.jpg" alt="Dibujo de cerámicas de Pequeñas Estampillas y campaniense A" loading="lazy" data-fig="pequenas-estampillas"><figcaption>Pequeñas Estampillas y campaniense A (Fig. VI.218).</figcaption></figure>
-    <figure><img src="img/pithos-dibujo.jpg" alt="Dibujo del pithos ibérico con jinete" loading="lazy" data-fig="pithos-dibujo"><figcaption>El pithos del jinete (Fig. VI.231).</figcaption></figure>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">VI</span>
+<div>
+<p class="sala-pre" data-i18n="h115">El yacimiento a fondo</p>
+<h2 data-i18n="h116">Excavar la ciudad bárquida</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h117">Esta sala baja a la trinchera: la muralla tramo a tramo, las calles y los siete barrios, los preparativos para la guerra, el día del incendio y la cerámica que permite fecharlo todo.</p>
+<p data-i18n="h118">Es el resultado de casi treinta años de campañas, desde 1990 hasta 2020, registradas unidad estratigráfica a unidad estratigráfica. La tesis las describe en más de 150 páginas; aquí se resume lo esencial de cada parte.</p>
+</div>
+<!-- A. Muralla -->
+<h3 class="tit-bloque" data-i18n="h119">1 · Recorre la muralla</h3>
+<p class="ayuda" data-i18n="h120">De la ladera noroeste al frente oriental. Elige un tramo, una torre o un elemento.</p>
+<div class="explora" id="muralla">
+<div aria-label="Tramos y torres de la muralla" class="explora-lista" data-i18n-a="aria-label:a18" id="murallaLista" role="tablist"></div>
+<div aria-live="polite" class="explora-panel" id="murallaPanel" role="tabpanel"></div>
+</div>
+<div class="claves-mur" id="murallaClaves"></div>
+<div class="galeria-fila afondo">
+<figure><img alt="Reconstrucción de los pisos de una torre hueca" data-fig="torres-pisos" data-i18n-a="alt:a19" loading="lazy" src="img/torres-pisos.jpg"/><figcaption data-i18n="h121">Los pisos de las torres huecas (Fig. VI.59).</figcaption></figure>
+<figure><img alt="Esquema de la muralla púnica de Cartagena" data-fig="milagrosa-esquema" data-i18n-a="alt:a20" loading="lazy" src="img/milagrosa-esquema.jpg"/><figcaption data-i18n="h122">El mismo esquema en Cartagena (Fig. VI.62a).</figcaption></figure>
+<figure><img alt="Sección reconstruida de la fortificación" data-fig="seccion-fortificacion" data-i18n-a="alt:a21" loading="lazy" src="img/seccion-fortificacion.jpg"/><figcaption data-i18n="h123">Muralla, muro intermedio y antemural (Fig. VI.66).</figcaption></figure>
+</div>
+<!-- B. Barrios -->
+<h3 class="tit-bloque" data-i18n="h124">2 · Calles y barrios</h3>
+<div class="txt">
+<p data-i18n="h125">En cuanto se levantó la muralla, sin pausa, se urbanizó el interior. Las cabañas de los constructores se desmontaron y se trazaron dos calles y siete barrios.</p>
+<p data-i18n="h126">En el centro, las casas se alinean a las calles. En el sureste, junto a la muralla, no hay calles: los barrios se abren a grandes espacios comunes.</p>
+</div>
+<p class="ayuda" data-i18n="h127">Pulsa los puntos del plano o los nombres de debajo. Detalle del sector oriental, donde se concentra la excavación; el barrio 7 queda en la cima, más al norte (Fig. VI.134).</p>
+<div class="plano-barrios">
+<div class="plano-caja" id="planoCaja">
+<img alt="Detalle del plano de la ciudad bárquida: sector oriental con calles, barrios y estancias" data-i18n-a="alt:a22" id="planoImg" src="img/plano-urbano.jpg"/>
+</div>
+<div aria-live="polite" class="plano-panel" id="planoPanel"></div>
+</div>
+<div class="galeria-fila afondo">
+<figure><img alt="Posible almazara en la estancia I" data-fig="almazara" data-i18n-a="alt:a23" loading="lazy" src="img/almazara.jpg"/><figcaption data-i18n="h128">Almazara o lagar del barrio 3 (Fig. VI.155c).</figcaption></figure>
+<figure><img alt="Fosas con ánforas enterradas" data-fig="anforas-enterradas" data-i18n-a="alt:a24" loading="lazy" src="img/anforas-enterradas.jpg"/><figcaption data-i18n="h129">Ánforas enterradas en la estancia X (Fig. VI.146).</figcaption></figure>
+<figure><img alt="Alzado de la cisterna III con marcas de agua" data-fig="marcas-agua" data-i18n-a="alt:a25" loading="lazy" src="img/marcas-agua.jpg"/><figcaption data-i18n="h130">Las marcas del agua en la cisterna III (Fig. VI.187a).</figcaption></figure>
+</div>
+<!-- C. Guerra -->
+<h3 class="tit-bloque" data-i18n="h131">3 · Una ciudad que se prepara para la guerra</h3>
+<div class="txt">
+<p data-i18n="h132">En la fase II.2b, con un nuevo conflicto con Roma en el horizonte, la ciudad se reforma. Los cambios sacrifican espacio privado y común para reforzar las defensas.</p>
+</div>
+<div class="guerra" id="guerra"></div>
+<!-- D. Fuego -->
+<h3 class="tit-bloque" data-i18n="h133">4 · El día del fuego</h3>
+<div class="txt">
+<p data-i18n="h134">El final fue violento. El incendio se cebó sobre todo con las casas pegadas a la muralla del sureste, donde la lucha fue más dura. El fuego y el abandono posterior sellaron los objetos donde estaban: por eso muchos se han podido reconstruir enteros.</p>
+</div>
+<div class="fuego" id="fuego"></div>
+<!-- E. Reloj -->
+<h3 class="tit-bloque" data-i18n="h135">5 · El reloj de la cerámica</h3>
+<div class="txt">
+<p data-i18n="h136">¿Cómo se sabe que la ciudad duró solo unos treinta años? Por la cerámica, siempre leída dentro de la estratigrafía. Cada producción tiene unas fechas de fabricación; las que coinciden en un mismo nivel acotan cuándo se formó.</p>
+</div>
+<p class="ayuda" data-i18n="h137">Barras: años en que se fabricó cada producción (a. C.). Pulsa una barra para leer por qué importa.</p>
+<div class="reloj" id="reloj"></div>
+<div aria-live="polite" class="reloj-nota" id="relojNota"></div>
+<div class="caja-destacada afondo">
+<h3 data-i18n="h138">Lo que dice la cerámica</h3>
+<p data-i18n="h139">El inicio de la ciudad queda ligado a la aparición de la campaniense A antigua. El final, a la llegada del ánfora ebusitana T-8.1.3.2, en el último decenio del siglo III a. C. Entre ambos, toda la vida de la ciudad cabe en las tres últimas décadas de ese siglo. La composición de sus conjuntos es casi idéntica a la de la Cartagena bárquida.</p>
+<p data-i18n="h140">Hay un cabo suelto que el autor no esconde. Por convención, la campaniense A antigua empieza a fabricarse en serie hacia 225-220 a. C., unos años después de la muerte de Amílcar (229/228). Pero en la muralla púnica de La Milagrosa, en Cartagena, fechada en 228-221 a. C., ya es abundante. Para el autor, esa fecha convencional debería revisarse.</p>
+<p data-i18n="h141">La cerámica ibérica también habla. En la fundación hay decoraciones vegetales complejas; en la destrucción aparecen por primera vez las escenas figuradas del estilo narrativo, con jinetes, emparentadas con La Serreta y Llíria.</p>
+</div>
+<div class="galeria-fila afondo">
+<figure><img alt="Dibujo de cerámica de barniz negro púnico" data-fig="barnices-punicos" data-i18n-a="alt:a26" loading="lazy" src="img/barnices-punicos.jpg"/><figcaption data-i18n="h142">Barniz negro púnico (Fig. VI.215).</figcaption></figure>
+<figure><img alt="Dibujo de cerámicas de Pequeñas Estampillas y campaniense A" data-fig="pequenas-estampillas" data-i18n-a="alt:a27" loading="lazy" src="img/pequenas-estampillas.jpg"/><figcaption data-i18n="h143">Pequeñas Estampillas y campaniense A (Fig. VI.218).</figcaption></figure>
+<figure><img alt="Dibujo del pithos ibérico con jinete" data-fig="pithos-dibujo" data-i18n-a="alt:a28" loading="lazy" src="img/pithos-dibujo.jpg"/><figcaption data-i18n="h144">El pithos del jinete (Fig. VI.231).</figcaption></figure>
+</div>
 </section>
-
 <!-- ============ VII. LOS TEXTOS ============ -->
 <section class="sala" id="fuentes">
-  <header class="sala-cab">
-    <span class="sala-num">VII</span>
-    <div>
-      <p class="sala-pre">Las fuentes</p>
-      <h2>Trescientas palabras y una letra</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Casi todo lo que sabemos de los nueve años de Amílcar en Iberia cabe en unas trescientas palabras de Diodoro de Sicilia.</p>
-    <p>Y ni siquiera las conservamos enteras: solo unos extractos medievales. Lee el pasaje. Pulsa cada frase para ver qué la hace importante.</p>
-  </div>
-
-  <div class="texto-antiguo" id="diodoro"></div>
-
-  <h3 class="tit-bloque">Cómo llegó el texto hasta nosotros</h3>
-  <p class="ayuda">Del siglo I a. C. a la Europa del siglo XVIII.</p>
-  <ol class="cadena" id="cadena"></ol>
-
-  <h3 class="tit-bloque">ALTUM o ALBUM: una letra que cambió la historia</h3>
-  <div class="altum">
-    <div class="altum-txt">
-      <p class="lat" id="latin"></p>
-      <div class="altum-btns" role="group" aria-label="Elige la lectura">
-        <button type="button" data-l="altum" class="on">Castrum ALTUM · manuscritos</button>
-        <button type="button" data-l="album">Castrum ALBUM · Drakenborch, 1740</button>
-      </div>
-      <div class="altum-res" id="altumRes" aria-live="polite"></div>
-    </div>
-    <figure class="fig-peq"><img src="img/codex-puteanus.jpg" alt="Página del Codex Puteanus de Tito Livio" loading="lazy" data-fig="codex-puteanus"><figcaption>Codex Puteanus, s. V (Fig. VII.10).</figcaption></figure>
-  </div>
-
-  <h3 class="tit-bloque">¿Dónde se ha buscado Ákra Leuké?</h3>
-  <p class="ayuda">Propuestas de localización y lugares clave. Pulsa los marcadores.</p>
-  <div class="mapa-leyenda"><span class="ley clave">Propuesta de la tesis</span><span class="ley hip">Otras propuestas históricas</span><span class="ley sitio">Lugares del relato</span></div>
-  <div class="mapa" id="mapaHip" role="region" aria-label="Mapa de propuestas de localización"></div>
-
-  <div class="txt afondo">
-    <h3>De Alicante al interior… y vuelta</h3>
-    <p>Los geógrafos alemanes del siglo XIX identificaron la Hélike de Diodoro con Ilici, de modo que Ákra Leuké tenía que estar cerca. Reichard la llevó a la costa alicantina, junto a l'Albir. Hübner la bajó a Alicante, y Schulten y García y Bellido mantuvieron la idea hasta los años sesenta.</p>
-    <p>Luego todo se derrumbó. La reivindicación de la cultura ibérica por Tarradell y Llobregat, el escaso crédito de los eruditos locales y, sobre todo, el trabajo de Sumner (1968), que puso Ákra Leuké y Hélike en el Alto Guadalquivir, la arrancaron de Alicante. La última propuesta es Carmo (Bendala, 2015).</p>
-    <p>El autor habla de un «efecto péndulo» con pocos paralelos en España en tan poco tiempo.</p>
-    <h3>Un Ebro que era el Júcar</h3>
-    <p>Livio dice que los romanos acamparon junto a Castrum Altum nada más cruzar el «Iberus». Si ese río es el Ebro, el relato no encaja con Diodoro. El autor sostiene que en estos episodios Iberus designa el Júcar, frontera entre romanos y cartagineses desde 214/212 a. C., con un campamento estable, el Sucro.</p>
-    <p>Desde el Sucro, los siete días de marcha de Escipión hasta Cartagena en el 209 a. C. se cumplen con exactitud, como prueba la comparación con los itinerarios del ejército del siglo XIX. Desde el Ebro, o incluso desde Sagunto, la sorpresa habría sido imposible.</p>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">VII</span>
+<div>
+<p class="sala-pre" data-i18n="h145">Las fuentes</p>
+<h2 data-i18n="h146">Trescientas palabras y una letra</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h147">Casi todo lo que sabemos de los nueve años de Amílcar en Iberia cabe en unas trescientas palabras de Diodoro de Sicilia.</p>
+<p data-i18n="h148">Y ni siquiera las conservamos enteras: solo unos extractos medievales. Lee el pasaje. Pulsa cada frase para ver qué la hace importante.</p>
+</div>
+<div class="texto-antiguo" id="diodoro"></div>
+<h3 class="tit-bloque" data-i18n="h149">Cómo llegó el texto hasta nosotros</h3>
+<p class="ayuda" data-i18n="h150">Del siglo I a. C. a la Europa del siglo XVIII.</p>
+<ol class="cadena" id="cadena"></ol>
+<h3 class="tit-bloque" data-i18n="h151">ALTUM o ALBUM: una letra que cambió la historia</h3>
+<div class="altum">
+<div class="altum-txt">
+<p class="lat" id="latin"></p>
+<div aria-label="Elige la lectura" class="altum-btns" data-i18n-a="aria-label:a29" role="group">
+<button class="on" data-i18n="h152" data-l="altum" type="button">Castrum ALTUM · manuscritos</button>
+<button data-i18n="h153" data-l="album" type="button">Castrum ALBUM · Drakenborch, 1740</button>
+</div>
+<div aria-live="polite" class="altum-res" id="altumRes"></div>
+</div>
+<figure class="fig-peq"><img alt="Página del Codex Puteanus de Tito Livio" data-fig="codex-puteanus" data-i18n-a="alt:a30" loading="lazy" src="img/codex-puteanus.jpg"/><figcaption data-i18n="h154">Codex Puteanus, s. V (Fig. VII.10).</figcaption></figure>
+</div>
+<h3 class="tit-bloque" data-i18n="h155">¿Dónde se ha buscado Ákra Leuké?</h3>
+<p class="ayuda" data-i18n="h156">Propuestas de localización y lugares clave. Pulsa los marcadores.</p>
+<div class="mapa-leyenda"><span class="ley clave" data-i18n="h157">Propuesta de la tesis</span><span class="ley hip" data-i18n="h158">Otras propuestas históricas</span><span class="ley sitio" data-i18n="h159">Lugares del relato</span></div>
+<div aria-label="Mapa de propuestas de localización" class="mapa" data-i18n-a="aria-label:a31" id="mapaHip" role="region"></div>
+<div class="txt afondo">
+<h3 data-i18n="h160">De Alicante al interior… y vuelta</h3>
+<p data-i18n="h161">Los geógrafos alemanes del siglo XIX identificaron la Hélike de Diodoro con Ilici, de modo que Ákra Leuké tenía que estar cerca. Reichard la llevó a la costa alicantina, junto a l'Albir. Hübner la bajó a Alicante, y Schulten y García y Bellido mantuvieron la idea hasta los años sesenta.</p>
+<p data-i18n="h162">Luego todo se derrumbó. La reivindicación de la cultura ibérica por Tarradell y Llobregat, el escaso crédito de los eruditos locales y, sobre todo, el trabajo de Sumner (1968), que puso Ákra Leuké y Hélike en el Alto Guadalquivir, la arrancaron de Alicante. La última propuesta es Carmo (Bendala, 2015).</p>
+<p data-i18n="h163">El autor habla de un «efecto péndulo» con pocos paralelos en España en tan poco tiempo.</p>
+<h3 data-i18n="h164">Un Ebro que era el Júcar</h3>
+<p data-i18n="h165">Livio dice que los romanos acamparon junto a Castrum Altum nada más cruzar el «Iberus». Si ese río es el Ebro, el relato no encaja con Diodoro. El autor sostiene que en estos episodios Iberus designa el Júcar, frontera entre romanos y cartagineses desde 214/212 a. C., con un campamento estable, el Sucro.</p>
+<p data-i18n="h166">Desde el Sucro, los siete días de marcha de Escipión hasta Cartagena en el 209 a. C. se cumplen con exactitud, como prueba la comparación con los itinerarios del ejército del siglo XIX. Desde el Ebro, o incluso desde Sagunto, la sorpresa habría sido imposible.</p>
+</div>
 </section>
-
 <!-- ============ VII. CABO BLANCO ============ -->
 <section class="sala sala-oscura" id="cabo">
-  <header class="sala-cab">
-    <span class="sala-num">VIII</span>
-    <div>
-      <p class="sala-pre">Filología y geografía</p>
-      <h2>¿Ciudadela blanca o cabo blanco?</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Toda la discusión cambia según cómo traduzcamos una sola palabra: <span class="gr-inline">ἄκρα</span>.</p>
-    <p>Elige una traducción y observa sus consecuencias.</p>
-  </div>
-
-  <div class="akra">
-    <div class="akra-btns" role="group" aria-label="Elige la traducción de akra">
-      <button type="button" data-a="ciudadela">Ciudadela</button>
-      <button type="button" data-a="cabo">Cabo</button>
-    </div>
-    <div class="akra-res" id="akraRes" aria-live="polite"><p class="ayuda">Elige una opción.</p></div>
-  </div>
-
-  <div class="dos">
-    <div class="txt">
-      <h3>Un cabo que los marinos veían blanco</h3>
-      <p>Hübner ya había hablado del color claro del Benacantil y la Serra Grossa. El autor busca otro testigo: los derroteros náuticos, escritos por marinos que no tenían ni idea del pasaje de Diodoro.</p>
-      <p>Vicente Tofiño, en su derrotero de 1787, describe el Cabo de la Huerta como un terreno «todo de piedra blanquinosa» que sube hasta un «picacho blanquinoso». La primera edición dice, por errata, «planquinosa»; la inglesa de 1812 y la española de 1832 lo dejan claro: roca blanquecina. Lo que veían sus ojos y servía de guía a otros navegantes.</p>
-      <p>En la costa mediterránea peninsular apenas hay «cabos blancos». Y el que mejor encaja con Diodoro es, precisamente, el Cap de l'Horta.</p>
-    </div>
-    <figure class="fig-peq"><img src="img/cabo-huerta-aerea.jpg" alt="Vista aérea del Cabo de la Huerta, de rocas blanquecinas" loading="lazy" data-fig="cabo-huerta-aerea"><figcaption>El Cabo de la Huerta desde el aire (Fig. VII.38).</figcaption></figure>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">VIII</span>
+<div>
+<p class="sala-pre" data-i18n="h167">Filología y geografía</p>
+<h2 data-i18n="h168">¿Ciudadela blanca o cabo blanco?</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h169">Toda la discusión cambia según cómo traduzcamos una sola palabra: <span class="gr-inline">ἄκρα</span>.</p>
+<p data-i18n="h170">Elige una traducción y observa sus consecuencias.</p>
+</div>
+<div class="akra">
+<div aria-label="Elige la traducción de akra" class="akra-btns" data-i18n-a="aria-label:a32" role="group">
+<button data-a="ciudadela" data-i18n="h171" type="button">Ciudadela</button>
+<button data-a="cabo" data-i18n="h172" type="button">Cabo</button>
+</div>
+<div aria-live="polite" class="akra-res" id="akraRes"><p class="ayuda" data-i18n="h173">Elige una opción.</p></div>
+</div>
+<div class="dos">
+<div class="txt">
+<h3 data-i18n="h174">Un cabo que los marinos veían blanco</h3>
+<p data-i18n="h175">Hübner ya había hablado del color claro del Benacantil y la Serra Grossa. El autor busca otro testigo: los derroteros náuticos, escritos por marinos que no tenían ni idea del pasaje de Diodoro.</p>
+<p data-i18n="h176">Vicente Tofiño, en su derrotero de 1787, describe el Cabo de la Huerta como un terreno «todo de piedra blanquinosa» que sube hasta un «picacho blanquinoso». La primera edición dice, por errata, «planquinosa»; la inglesa de 1812 y la española de 1832 lo dejan claro: roca blanquecina. Lo que veían sus ojos y servía de guía a otros navegantes.</p>
+<p data-i18n="h177">En la costa mediterránea peninsular apenas hay «cabos blancos». Y el que mejor encaja con Diodoro es, precisamente, el Cap de l'Horta.</p>
+</div>
+<figure class="fig-peq"><img alt="Vista aérea del Cabo de la Huerta, de rocas blanquecinas" data-fig="cabo-huerta-aerea" data-i18n-a="alt:a33" loading="lazy" src="img/cabo-huerta-aerea.jpg"/><figcaption data-i18n="h178">El Cabo de la Huerta desde el aire (Fig. VII.38).</figcaption></figure>
+</div>
 </section>
-
 <!-- ============ VIII. EL VEREDICTO ============ -->
 <section class="sala" id="veredicto">
-  <header class="sala-cab">
-    <span class="sala-num">IX</span>
-    <div>
-      <p class="sala-pre">Conclusiones</p>
-      <h2>¿Estuvo Ákra Leuké en el Tossal de Manises?</h2>
-    </div>
-  </header>
-
-  <div class="txt">
-    <p class="entrada">Para responder, el autor reconstruye primero qué buscaba Amílcar en Iberia. Su respuesta: la plata.</p>
-    <p>Cartago salió arruinada de la Primera Guerra Púnica, de la guerra de los Mercenarios y de la pérdida de Cerdeña. Debía pagar a Roma y prepararse para otro conflicto. Las minas del sur peninsular eran la solución.</p>
-    <p>Sigue el relato paso a paso en el mapa.</p>
-  </div>
-
-  <div class="relato">
-    <div class="mapa mapa-relato" id="mapaRelato" role="region" aria-label="Mapa del relato de la campaña de Amílcar"></div>
-    <div class="relato-panel">
-      <div class="relato-paso" id="relatoPaso" aria-live="polite"></div>
-      <div class="relato-ctrl">
-        <button type="button" class="btn btn-peq" id="relatoAnt" aria-label="Paso anterior">←</button>
-        <span id="relatoCont">1 / 8</span>
-        <button type="button" class="btn btn-peq" id="relatoSig" aria-label="Paso siguiente">→</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="galeria-fila afondo">
-    <figure><img src="img/relieve-sur.jpg" alt="Mapa de relieve del sur peninsular" loading="lazy" data-fig="relieve-sur"><figcaption>La barrera de Cazorla y Segura (Fig. VIII.2).</figcaption></figure>
-    <figure><img src="img/dominio-amilcar.jpg" alt="Propuesta de área de dominio de Amílcar" loading="lazy" data-fig="dominio-amilcar"><figcaption>Área de dominio de Amílcar (Fig. VIII.4).</figcaption></figure>
-    <figure><img src="img/castellar-meca.jpg" alt="El Castellar de Meca" loading="lazy" data-fig="castellar-meca"><figcaption>El Castellar de Meca (Fig. VIII.7).</figcaption></figure>
-  </div>
-
-  <h3 class="tit-bloque">Pesa tú los argumentos</h3>
-  <p class="ayuda">Activa o desactiva cada argumento y ajusta su peso según te convenza. La aguja muestra tu propio veredicto.</p>
-  <div class="balanza">
-    <div class="balanza-lista" id="balanzaLista"></div>
-    <div class="balanza-res">
-      <svg viewBox="-25 0 270 135" class="aguja-svg" aria-hidden="true">
-        <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".15"/>
-        <path id="arcoPro" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#2f7a5f" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 400"/>
-        <line id="aguja" x1="110" y1="110" x2="110" y2="30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="110" cy="110" r="7" fill="currentColor"/>
-        <text x="20" y="128" font-size="10" fill="currentColor" text-anchor="middle">en otro lugar</text>
-        <text x="200" y="128" font-size="10" fill="currentColor" text-anchor="middle">en el Tossal</text>
-      </svg>
-      <p class="balanza-txt" id="balanzaTxt" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <div class="conclusion">
-    <p class="conclusion-pre">La conclusión del autor, en sus términos</p>
-    <p class="conclusion-txt">No se puede afirmar con absoluta seguridad que Lucentum fuera Ákra Leuké, porque haría falta una prueba epigráfica. Pero tampoco se puede descartar que la ciudad de Amílcar estuviera en la colina de la Albufereta: <strong>aquí se acumulan más razones que en los otros lugares propuestos.</strong></p>
-    <p class="conclusion-pie">Lo que no está en discusión, insiste, es que lo primero que hubo en el Tossal fue una fundación de finales del siglo III a. C. debida a la familia Barca.</p>
-  </div>
-
-  <div class="txt afondo">
-    <h3>Un giro completo</h3>
-    <p>El autor reconoce que su propuesta da una vuelta completa respecto a los años treinta del siglo XX: vuelve al punto de partida de Figueras Pacheco, pero con datos y argumentos muy distintos.</p>
-    <p>Y admite que, de haber cerrado la tesis a finales de los noventa, habría propuesto un oppidum ibérico con influencias púnicas. Aún no se conocían el urbanismo, las cisternas ni la importancia de las fortificaciones.</p>
-    <p>Su propuesta, como anticipa el prólogo, será sin duda discutida en las próximas décadas. Así avanza la ciencia.</p>
-  </div>
+<header class="sala-cab">
+<span class="sala-num">IX</span>
+<div>
+<p class="sala-pre" data-i18n="h179">Conclusiones</p>
+<h2 data-i18n="h180">¿Estuvo Ákra Leuké en el Tossal de Manises?</h2>
+</div>
+</header>
+<div class="txt">
+<p class="entrada" data-i18n="h181">Para responder, el autor reconstruye primero qué buscaba Amílcar en Iberia. Su respuesta: la plata.</p>
+<p data-i18n="h182">Cartago salió arruinada de la Primera Guerra Púnica, de la guerra de los Mercenarios y de la pérdida de Cerdeña. Debía pagar a Roma y prepararse para otro conflicto. Las minas del sur peninsular eran la solución.</p>
+<p data-i18n="h183">Sigue el relato paso a paso en el mapa.</p>
+</div>
+<div class="relato">
+<div aria-label="Mapa del relato de la campaña de Amílcar" class="mapa mapa-relato" data-i18n-a="aria-label:a34" id="mapaRelato" role="region"></div>
+<div class="relato-panel">
+<div aria-live="polite" class="relato-paso" id="relatoPaso"></div>
+<div class="relato-ctrl">
+<button aria-label="Paso anterior" class="btn btn-peq" data-i18n-a="aria-label:a35" id="relatoAnt" type="button">←</button>
+<span id="relatoCont">1 / 8</span>
+<button aria-label="Paso siguiente" class="btn btn-peq" data-i18n-a="aria-label:a36" id="relatoSig" type="button">→</button>
+</div>
+</div>
+</div>
+<div class="galeria-fila afondo">
+<figure><img alt="Mapa de relieve del sur peninsular" data-fig="relieve-sur" data-i18n-a="alt:a37" loading="lazy" src="img/relieve-sur.jpg"/><figcaption data-i18n="h184">La barrera de Cazorla y Segura (Fig. VIII.2).</figcaption></figure>
+<figure><img alt="Propuesta de área de dominio de Amílcar" data-fig="dominio-amilcar" data-i18n-a="alt:a38" loading="lazy" src="img/dominio-amilcar.jpg"/><figcaption data-i18n="h185">Área de dominio de Amílcar (Fig. VIII.4).</figcaption></figure>
+<figure><img alt="El Castellar de Meca" data-fig="castellar-meca" data-i18n-a="alt:a39" loading="lazy" src="img/castellar-meca.jpg"/><figcaption data-i18n="h186">El Castellar de Meca (Fig. VIII.7).</figcaption></figure>
+</div>
+<h3 class="tit-bloque" data-i18n="h187">Pesa tú los argumentos</h3>
+<p class="ayuda" data-i18n="h188">Activa o desactiva cada argumento y ajusta su peso según te convenza. La aguja muestra tu propio veredicto.</p>
+<div class="balanza">
+<div class="balanza-lista" id="balanzaLista"></div>
+<div class="balanza-res">
+<svg aria-hidden="true" class="aguja-svg" viewbox="-25 0 270 135">
+<path d="M20 110 A90 90 0 0 1 200 110" fill="none" opacity=".15" stroke="currentColor" stroke-linecap="round" stroke-width="10"></path>
+<path d="M20 110 A90 90 0 0 1 200 110" fill="none" id="arcoPro" stroke="#2f7a5f" stroke-dasharray="0 400" stroke-linecap="round" stroke-width="10"></path>
+<line id="aguja" stroke="currentColor" stroke-linecap="round" stroke-width="4" x1="110" x2="110" y1="110" y2="30"></line>
+<circle cx="110" cy="110" fill="currentColor" r="7"></circle>
+<text fill="currentColor" font-size="10" text-anchor="middle" x="20" y="128">en otro lugar</text>
+<text fill="currentColor" font-size="10" text-anchor="middle" x="200" y="128">en el Tossal</text>
+</svg>
+<p aria-live="polite" class="balanza-txt" id="balanzaTxt"></p>
+</div>
+</div>
+<div class="conclusion">
+<p class="conclusion-pre" data-i18n="h189">La conclusión del autor, en sus términos</p>
+<p class="conclusion-txt" data-i18n="h190">No se puede afirmar con absoluta seguridad que Lucentum fuera Ákra Leuké, porque haría falta una prueba epigráfica. Pero tampoco se puede descartar que la ciudad de Amílcar estuviera en la colina de la Albufereta: <strong>aquí se acumulan más razones que en los otros lugares propuestos.</strong></p>
+<p class="conclusion-pie" data-i18n="h191">Lo que no está en discusión, insiste, es que lo primero que hubo en el Tossal fue una fundación de finales del siglo III a. C. debida a la familia Barca.</p>
+</div>
+<div class="txt afondo">
+<h3 data-i18n="h192">Un giro completo</h3>
+<p data-i18n="h193">El autor reconoce que su propuesta da una vuelta completa respecto a los años treinta del siglo XX: vuelve al punto de partida de Figueras Pacheco, pero con datos y argumentos muy distintos.</p>
+<p data-i18n="h194">Y admite que, de haber cerrado la tesis a finales de los noventa, habría propuesto un oppidum ibérico con influencias púnicas. Aún no se conocían el urbanismo, las cisternas ni la importancia de las fortificaciones.</p>
+<p data-i18n="h195">Su propuesta, como anticipa el prólogo, será sin duda discutida en las próximas décadas. Así avanza la ciencia.</p>
+</div>
 </section>
-
 <!-- ============ IX. RECURSOS ============ -->
 <section class="sala" id="recursos">
-  <header class="sala-cab">
-    <span class="sala-num">X</span>
-    <div>
-      <p class="sala-pre">Para aprender más</p>
-      <h2>Recursos</h2>
-    </div>
-  </header>
-
-  <div class="pestanas" role="tablist" id="pestanas">
-    <button role="tab" aria-selected="true" data-p="quiz">Pon a prueba lo aprendido</button>
-    <button role="tab" aria-selected="false" data-p="personas">Personajes</button>
-    <button role="tab" aria-selected="false" data-p="glosario">Glosario</button>
-    <button role="tab" aria-selected="false" data-p="galeria">Galería</button>
-    <button role="tab" aria-selected="false" data-p="leer">Leer la obra</button>
-  </div>
-
-  <div class="pest" id="p-quiz"><div class="quiz" id="quiz"></div></div>
-  <div class="pest" id="p-personas" hidden>
-    <div class="filtros" id="filtrosPers">
-      <button data-g="todos" class="on">Todos</button><button data-g="antig">Antigüedad</button><button data-g="mod">Edad Moderna y s. XIX</button><button data-g="cont">Siglos XX-XXI</button>
-    </div>
-    <div class="personas" id="personas"></div>
-  </div>
-  <div class="pest" id="p-glosario" hidden>
-    <label class="buscador"><span>Buscar término</span><input type="search" id="buscaGlos" placeholder="p. ej. bagnarola, Iberus…"></label>
-    <dl class="glosario" id="glosario"></dl>
-  </div>
-  <div class="pest" id="p-galeria" hidden><div class="galeria" id="galeria"></div></div>
-  <div class="pest" id="p-leer" hidden>
-    <div class="txt">
-      <h3>Referencia</h3>
-      <p class="cita" id="cita">Olcina Doménech, M. H. (2024): <i>El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento arqueológico y la etapa prerromana.</i> 3 vols. Serie Mayor 16. Alicante: MARQ, Museo Arqueológico de Alicante. ISBN obra completa 978-84-15327-28-8.</p>
-      <button type="button" class="btn btn-peq" id="copiaCita">Copiar referencia</button>
-      <h3>Visitar el yacimiento</h3>
-      <p>El Tossal de Manises está en la Albufereta (Alicante). Es propiedad de la Diputación de Alicante desde 2017 y lo investiga y mantiene abierto al público el MARQ, Museo Arqueológico de Alicante, donde se exponen muchos de sus hallazgos, como la mano de bronce del foro.</p>
-      <h3>Los anexos (vol. III)</h3>
-      <p>Reúnen documentos inéditos o de difícil acceso: los papeles de Montfaucon, la carta de Lumiares de 1777, el diario de excavación de Figueras Pacheco de 1934-1935 y el catálogo de sus hallazgos en el MARQ, entre otros.</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="pie" id="creditos">
-  <div class="pie-in">
-    <div>
-      <p class="pie-tit">Ákra Leuké</p>
-      <p>Web divulgativa basada en la tesis doctoral de Manuel H. Olcina Doménech, <i>El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento arqueológico y la etapa prerromana</i> (MARQ, Serie Mayor 16, 2024).</p>
-    </div>
-    <div>
-      <p class="pie-tit">Créditos</p>
-      <p>Confección de la web: David López Serrano (<a href="mailto:david.arqueoleg@gmail.com">david.arqueoleg@gmail.com</a>).</p>
-      <p>Imágenes: figuras de la obra citada, con su número de figura y autoría. ATM: Archivo del Tossal de Manises. © MARQ / Diputación de Alicante y autores respectivos.</p>
-    </div>
-    <div>
-      <p class="pie-tit">Aviso legal</p>
-      <p>© 2026 David López Serrano. Textos de divulgación y diseño de la web: derechos reservados. Los contenidos científicos pertenecen a su autor y las imágenes a sus titulares; se reproducen con fines divulgativos, sin ánimo de lucro y citando su procedencia. Las traducciones de los textos antiguos son orientativas.</p>
-    </div>
-  </div>
-</footer>
-
-<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-  <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
-  <figure><img id="visorImg" alt=""><figcaption id="visorPie"></figcaption></figure>
+<header class="sala-cab">
+<span class="sala-num">X</span>
+<div>
+<p class="sala-pre" data-i18n="h196">Para aprender más</p>
+<h2 data-i18n="h197">Recursos</h2>
 </div>
-
+</header>
+<div class="pestanas" id="pestanas" role="tablist">
+<button aria-selected="true" data-i18n="h198" data-p="quiz" role="tab">Pon a prueba lo aprendido</button>
+<button aria-selected="false" data-i18n="h199" data-p="personas" role="tab">Personajes</button>
+<button aria-selected="false" data-i18n="h200" data-p="glosario" role="tab">Glosario</button>
+<button aria-selected="false" data-i18n="h201" data-p="galeria" role="tab">Galería</button>
+<button aria-selected="false" data-i18n="h202" data-p="leer" role="tab">Leer la obra</button>
+</div>
+<div class="pest" id="p-quiz"><div class="quiz" id="quiz"></div></div>
+<div class="pest" hidden="" id="p-personas">
+<div class="filtros" id="filtrosPers">
+<button class="on" data-g="todos" data-i18n="h203">Todos</button><button data-g="antig" data-i18n="h204">Antigüedad</button><button data-g="mod" data-i18n="h205">Edad Moderna y s. XIX</button><button data-g="cont" data-i18n="h206">Siglos XX-XXI</button>
+</div>
+<div class="personas" id="personas"></div>
+</div>
+<div class="pest" hidden="" id="p-glosario">
+<label class="buscador"><span data-i18n="h207">Buscar término</span><input data-i18n-a="placeholder:a40" id="buscaGlos" placeholder="p. ej. bagnarola, Iberus…" type="search"/></label>
+<dl class="glosario" id="glosario"></dl>
+</div>
+<div class="pest" hidden="" id="p-galeria"><div class="galeria" id="galeria"></div></div>
+<div class="pest" hidden="" id="p-leer">
+<div class="txt">
+<h3 data-i18n="h208">Referencia</h3>
+<p class="cita" data-i18n="h209" id="cita">Olcina Doménech, M. H. (2024): <i>El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento arqueológico y la etapa prerromana.</i> 3 vols. Serie Mayor 16. Alicante: MARQ, Museo Arqueológico de Alicante. ISBN obra completa 978-84-15327-28-8.</p>
+<button class="btn btn-peq" data-i18n="h210" id="copiaCita" type="button">Copiar referencia</button>
+<h3 data-i18n="h211">Visitar el yacimiento</h3>
+<p data-i18n="h212">El Tossal de Manises está en la Albufereta (Alicante). Es propiedad de la Diputación de Alicante desde 2017 y lo investiga y mantiene abierto al público el MARQ, Museo Arqueológico de Alicante, donde se exponen muchos de sus hallazgos, como la mano de bronce del foro.</p>
+<h3 data-i18n="h213">Los anexos (vol. III)</h3>
+<p data-i18n="h214">Reúnen documentos inéditos o de difícil acceso: los papeles de Montfaucon, la carta de Lumiares de 1777, el diario de excavación de Figueras Pacheco de 1934-1935 y el catálogo de sus hallazgos en el MARQ, entre otros.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie" id="creditos">
+<div class="pie-in">
+<div>
+<p class="pie-tit" data-i18n="h215">Ákra Leuké</p>
+<p data-i18n="h216">Web divulgativa basada en la tesis doctoral de Manuel H. Olcina Doménech, <i>El Tossal de Manises – Ákra Leuké. Historiografía del yacimiento arqueológico y la etapa prerromana</i> (MARQ, Serie Mayor 16, 2024).</p>
+</div>
+<div>
+<p class="pie-tit" data-i18n="h217">Créditos</p>
+<p data-i18n="h218">Confección de la web: David López Serrano (<a href="mailto:david.arqueoleg@gmail.com">david.arqueoleg@gmail.com</a>).</p>
+<p data-i18n="h219">Imágenes: figuras de la obra citada, con su número de figura y autoría. ATM: Archivo del Tossal de Manises. © MARQ / Diputación de Alicante y autores respectivos.</p>
+</div>
+<div>
+<p class="pie-tit" data-i18n="h220">Aviso legal</p>
+<p data-i18n="h221">© 2026 David López Serrano. Textos de divulgación y diseño de la web: derechos reservados. Los contenidos científicos pertenecen a su autor y las imágenes a sus titulares; se reproducen con fines divulgativos, sin ánimo de lucro y citando su procedencia. Las traducciones de los textos antiguos son orientativas.</p>
+</div>
+</div>
+</footer>
+<div aria-label="Imagen ampliada" aria-modal="true" class="visor" data-i18n-a="aria-label:a41" hidden="" id="visor" role="dialog">
+<button aria-label="Cerrar" class="visor-cerrar" data-i18n-a="aria-label:a42" id="visorCerrar">×</button>
+<figure><img alt="" id="visorImg"/><figcaption id="visorPie"></figcaption></figure>
+</div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/base-mapa.js"></script>
 <script src="js/data.js"></script>
 <script src="js/data-excavacion.js"></script>
 <script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

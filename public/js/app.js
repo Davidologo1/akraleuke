@@ -1,6 +1,10 @@
 /* ===== Ákra Leuké · interacción ===== */
-(function () {
+window.ALapp = function () {
   "use strict";
+  var T = function (t) { var d = window.AL_I18N && AL_I18N.ui; return (d && d[t]) || t; };
+  var LANG = document.documentElement.lang || "es";
+  document.documentElement.style.setProperty("--t-razon", JSON.stringify(T("El razonamiento del autor")));
+  document.documentElement.style.setProperty("--t-mas", JSON.stringify(T("Más detalle")));
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var el = function (tag, attrs, html) {
@@ -70,7 +74,7 @@
   var obra = $("#obra");
   AL.obra.forEach(function (v) {
     var c = el("article", { "class": "vol" });
-    c.innerHTML = '<div class="vol-cab"><img src="' + img(v.img) + '" alt="Portada del ' + v.vol + '" loading="lazy" data-fig="' + v.img + '"><div><p class="v">' + v.vol + '</p><p class="t">' + v.tit + '</p><p class="n">' + v.pp + '</p></div></div>';
+    c.innerHTML = '<div class="vol-cab"><img src="' + img(v.img) + '" alt="' + T("Portada del") + ' ' + v.vol + '" loading="lazy" data-fig="' + v.img + '"><div><p class="v">' + v.vol + '</p><p class="t">' + v.tit + '</p><p class="n">' + v.pp + '</p></div></div>';
     var ul = el("ul");
     v.caps.forEach(function (k) {
       var li = el("li", { "class": "cap" });
@@ -115,12 +119,12 @@
     var H = top + P.rows.length * rowH + 40;
     var cut = 1850, fr = .3, span = W - L - R;
     var x = function (y) { return y <= cut ? L + (y - P.from) / (cut - P.from) * span * fr : L + span * fr + (y - cut) / (P.to - cut) * span * (1 - fr); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Esquema de las identidades atribuidas al Tossal de Manises entre 1500 y 2025">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T("Esquema de las identidades atribuidas al Tossal de Manises entre 1500 y 2025") + '">';
     [1500, 1600, 1700, 1800, 1850, 1900, 1950, 2000].forEach(function (y) {
       s += '<line x1="' + x(y) + '" y1="' + (top - 8) + '" x2="' + x(y) + '" y2="' + (H - 30) + '" stroke="#1e2a32" stroke-opacity=".08"/>';
       s += '<text x="' + x(y) + '" y="' + (H - 12) + '" font-size="13" text-anchor="middle" fill="#4a5660">' + y + '</text>';
     });
-    s += '<text x="' + (L + span * fr) + '" y="' + (H - 1) + '" font-size="10" text-anchor="middle" fill="#b5582f">escala ampliada desde 1850 →</text>';
+    s += '<text x="' + (L + span * fr) + '" y="' + (H - 1) + '" font-size="10" text-anchor="middle" fill="#b5582f">' + T("escala ampliada desde 1850") + ' →</text>';
     P.marks.forEach(function (m, k) {
       var ly = k % 2 ? top - 4 : top - 20;
       s += '<line x1="' + x(m[0]) + '" y1="' + (ly + 4) + '" x2="' + x(m[0]) + '" y2="' + (H - 30) + '" stroke="#c9a45c" stroke-dasharray="3 4"/>';
@@ -131,7 +135,7 @@
       s += '<text x="' + (L - 12) + '" y="' + (cy + 5) + '" font-size="14" text-anchor="end" fill="#1e2a32">' + r.n + '</text>';
       s += '<line x1="' + L + '" y1="' + cy + '" x2="' + (W - R) + '" y2="' + cy + '" stroke="#1e2a32" stroke-opacity=".06" stroke-width="14" stroke-linecap="round"/>';
       r.spans.forEach(function (sp) {
-        s += '<rect x="' + x(sp[0]) + '" y="' + (cy - 8) + '" width="' + Math.max(6, x(sp[1]) - x(sp[0])) + '" height="16" rx="8" fill="' + r.c + '"><title>' + r.n + ': ' + sp[0] + '–' + (sp[1] >= 2025 ? "hoy" : sp[1]) + '</title></rect>';
+        s += '<rect x="' + x(sp[0]) + '" y="' + (cy - 8) + '" width="' + Math.max(6, x(sp[1]) - x(sp[0])) + '" height="16" rx="8" fill="' + r.c + '"><title>' + r.n + ': ' + sp[0] + '–' + (sp[1] >= 2025 ? T("hoy") : sp[1]) + '</title></rect>';
       });
     });
     s += "</svg>";
@@ -141,7 +145,7 @@
   /* ---------- IV. Cronología ---------- */
   var eras = {}; AL.eras.forEach(function (e) { eras[e.id] = e; });
   var fe = $("#filtrosEra"), crono = $("#crono");
-  var fb = el("button", { type: "button", "class": "on", "data-e": "todas" }, "Todas las épocas");
+  var fb = el("button", { type: "button", "class": "on", "data-e": "todas" }, T("Todas las épocas"));
   fe.appendChild(fb);
   AL.eras.forEach(function (e) { fe.appendChild(el("button", { type: "button", "data-e": e.id }, '<i style="background:' + e.c + '"></i>' + e.n + ' · ' + e.r)); });
   AL.historia.forEach(function (h) {
@@ -229,7 +233,7 @@
 
     // Guerra
     $("#guerra").innerHTML = AL.guerra.map(function (g, i) { return '<div class="guerra-item"><span class="gn">' + (i + 1) + '</span><b>' + g.n + '</b><p>' + g.d + '</p></div>'; }).join("") +
-      '<figure class="guerra-fig"><img src="img/plataforma-atarjea.jpg" alt="' + esc(AL.fig["plataforma-atarjea"].t) + '" loading="lazy" data-fig="plataforma-atarjea"><figcaption>Plataforma sobre el Patio de la Atarjea (Fig. VI.185).</figcaption></figure>';
+      '<figure class="guerra-fig"><img src="img/plataforma-atarjea.jpg" alt="' + esc(AL.fig["plataforma-atarjea"].t) + '" loading="lazy" data-fig="plataforma-atarjea"><figcaption>' + T("Plataforma sobre el Patio de la Atarjea") + ' (Fig. VI.185).</figcaption></figure>';
 
     // Fuego
     $("#fuego").innerHTML = AL.fuego.map(function (f) { return '<article class="fuego-item"><img src="' + img(f.img) + '" alt="' + esc(AL.fig[f.img].t) + '" loading="lazy" data-fig="' + f.img + '"><div><b>' + f.n + '</b><p>' + f.d + '</p></div></article>'; }).join("");
@@ -243,18 +247,18 @@
     R.bandas.forEach(function (b, k) { h += '<div class="banda b' + k + '" style="left:' + pos(b[0]) + '%;width:' + (pos(b[1]) - pos(b[0])) + '%"><span>' + b[2] + '</span></div>'; });
     R.hitos.forEach(function (m, k) { h += '<div class="hito-r h' + k + '" style="left:' + pos(m[0]) + '%"><span>' + m[0] + '</span></div>'; });
     R.grupos.forEach(function (g, gi) {
-      h += '<p class="reloj-g">' + g.g + '</p>';
+      h += '<p class="reloj-g">' + T(g.g) + '</p>';
       g.items.forEach(function (it, ii) {
-        h += '<div class="reloj-fila"><span class="reloj-n">' + it.n + '</span><div class="reloj-pista"><button type="button" class="barra-r g' + gi + '" data-g="' + gi + '" data-i="' + ii + '" style="left:' + pos(it.a) + '%;width:' + (pos(it.b) - pos(it.a)) + '%" aria-label="' + esc(it.n) + ': ' + it.a + '-' + it.b + ' a. C."></button></div></div>';
+        h += '<div class="reloj-fila"><span class="reloj-n">' + it.n + '</span><div class="reloj-pista"><button type="button" class="barra-r g' + gi + '" data-g="' + gi + '" data-i="' + ii + '" style="left:' + pos(it.a) + '%;width:' + (pos(it.b) - pos(it.a)) + '%" aria-label="' + esc(it.n) + ': ' + it.a + '-' + it.b + ' ' + T("a. C.") + '"></button></div></div>';
       });
     });
-    h += '</div><p class="reloj-ley"><span class="ley-b"></span>Vida de la ciudad según la cerámica: las tres últimas décadas del siglo III a. C. · <span class="ley-l"></span>' +
-      R.hitos.map(function (m) { return m[0] + ': ' + m[1]; }).join(' · ') + '<br>Las barras muestran las fechas de fabricación aproximadas de cada producción, según la tesis y la bibliografía que cita. Años antes de Cristo.</p>';
+    h += '</div><p class="reloj-ley"><span class="ley-b"></span>' + T("Vida de la ciudad según la cerámica: las tres últimas décadas del siglo III a. C.") + ' · <span class="ley-l"></span>' +
+      R.hitos.map(function (m) { return m[0] + ': ' + m[1]; }).join(' · ') + '<br>' + T("Las barras muestran las fechas de fabricación aproximadas de cada producción, según la tesis y la bibliografía que cita. Años antes de Cristo.") + '</p>';
     rel.innerHTML = h;
     function verBarra(b) {
       var it = R.grupos[b.dataset.g].items[b.dataset.i];
       $$(".barra-r", rel).forEach(function (x) { x.classList.toggle("on", x === b); });
-      nota.innerHTML = '<b>' + it.n + '</b> · fabricada c. ' + it.a + '–' + it.b + ' a. C.<br>' + it.d;
+      nota.innerHTML = '<b>' + it.n + '</b> · ' + T("fabricada c.") + ' ' + it.a + '–' + it.b + ' ' + T("a. C.") + '<br>' + it.d;
     }
     $$(".barra-r", rel).forEach(function (b) { b.addEventListener("click", function () { verBarra(b); }); });
     verBarra($$(".barra-r", rel)[4]);
@@ -263,7 +267,7 @@
   /* ---------- VI. Diodoro ---------- */
   (function () {
     var D = AL.fuentes.diodoro, c = $("#diodoro");
-    c.innerHTML = '<p class="ref">' + D.ref + '</p><p class="griego" lang="grc">' + D.gr + '</p><div class="frases"></div><div class="glosa" aria-live="polite">Pulsa las frases subrayadas.</div><p class="trad">Traducción orientativa elaborada para esta web a partir del texto griego.</p>';
+    c.innerHTML = '<p class="ref">' + D.ref + '</p><p class="griego" lang="grc">' + D.gr + '</p><div class="frases"></div><div class="glosa" aria-live="polite">' + T("Pulsa las frases subrayadas.") + '</div><p class="trad">' + T("Traducción orientativa elaborada para esta web a partir del texto griego.") + '</p>';
     var fr = $(".frases", c), gl = $(".glosa", c);
     D.es.forEach(function (p) {
       var b = el("span", { "class": "frase" + (p[1] ? " nota" : "") }, p[0]);
@@ -287,11 +291,11 @@
   (function () {
     var lat = $("#latin"), res = $("#altumRes");
     var txt = {
-      altum: "<b>Lo que dicen los manuscritos.</b> El Codex Puteanus, del siglo V, y todos los códices que derivan de él escriben <i>altum</i>, «alto». Ninguno de sus tres correctores lo cambió y no se documenta en esta tradición la confusión entre T y B.<br><br>Así leído, Castrum Altum es <b>otro lugar</b>, distinto de Ákra Leuké: una ciudadela elevada, con trigo almacenado, junto a la que murió Amílcar. Para el autor, es la misma que la <b>Hélike</b> de Diodoro.",
-      album: "<b>La corrección de Drakenborch (1740).</b> Como Diodoro habla de Ákra <i>Leuké</i> (blanca), el editor de Livio cambió <i>altum</i> por <i>album</i>. Antes lo habían propuesto el marqués de Mondéjar y Gregorio Mayans, sin publicarlo.<br><br>Consecuencia: Ákra Leuké y Castrum Album se convierten en <b>el mismo lugar</b>. Pero Livio sitúa Castrum junto al «Ebro» y Diodoro deja la ciudad lejos del lugar de la muerte de Amílcar. Durante siglos se buscó una coherencia imposible."
+      altum: T("<b>Lo que dicen los manuscritos.</b> El Codex Puteanus, del siglo V, y todos los códices que derivan de él escriben <i>altum</i>, «alto». Ninguno de sus tres correctores lo cambió y no se documenta en esta tradición la confusión entre T y B.<br><br>Así leído, Castrum Altum es <b>otro lugar</b>, distinto de Ákra Leuké: una ciudadela elevada, con trigo almacenado, junto a la que murió Amílcar. Para el autor, es la misma que la <b>Hélike</b> de Diodoro."),
+      album: T("<b>La corrección de Drakenborch (1740).</b> Como Diodoro habla de Ákra <i>Leuké</i> (blanca), el editor de Livio cambió <i>altum</i> por <i>album</i>. Antes lo habían propuesto el marqués de Mondéjar y Gregorio Mayans, sin publicarlo.<br><br>Consecuencia: Ákra Leuké y Castrum Album se convierten en <b>el mismo lugar</b>. Pero Livio sitúa Castrum junto al «Ebro» y Diodoro deja la ciudad lejos del lugar de la muerte de Amílcar. Durante siglos se buscó una coherencia imposible.")
     };
     function pon(l) {
-      lat.innerHTML = 'Primo ad Castrum <mark class="l-' + l + '">' + (l === "altum" ? "Altum" : "Album") + '</mark> — locus est insignis caede magni Hamilcaris — castra Romani habuere. Arx erat munita et convexerant ante frumentum…<br><small style="font-family:var(--ff);font-size:.85rem;color:var(--tinta2)">Livio XXIV, 41, 3-4. «Primero, los romanos acamparon junto a Castrum ' + (l === "altum" ? "Altum" : "Album") + ', lugar célebre por la muerte del gran Amílcar. Era una ciudadela fortificada y antes habían acumulado allí trigo».</small>';
+      lat.innerHTML = 'Primo ad Castrum <mark class="l-' + l + '">' + (l === "altum" ? "Altum" : "Album") + '</mark> — locus est insignis caede magni Hamilcaris — castra Romani habuere. Arx erat munita et convexerant ante frumentum…<br><small style="font-family:var(--ff);font-size:.85rem;color:var(--tinta2)">' + T("Livio XXIV, 41, 3-4. «Primero, los romanos acamparon junto a Castrum {X}, lugar célebre por la muerte del gran Amílcar. Era una ciudadela fortificada y antes habían acumulado allí trigo».").replace("{X}", l === "altum" ? "Altum" : "Album") + '</small>';
       res.innerHTML = txt[l];
       $$(".altum-btns button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); });
     }
@@ -303,12 +307,12 @@
   window._mapas = [];
   var hayLeaflet = typeof L !== "undefined";
   var rotulos = [
-    ["Mar Mediterráneo", [37.2, 1.2], "mar"], ["Océano Atlántico", [36.4, -8.9], "mar"], ["Mar de Alborán", [36.05, -3.6], "mar"],
-    ["Júcar", [39.25, -1.55], "rio"], ["Segura", [38.2, -1.45], "rio"], ["Guadalquivir", [37.75, -4.7], "rio"], ["Ebro", [41.5, 0.1], "rio"],
-    ["Tajo", [39.85, -4.9], "rio"], ["Guadiana", [38.95, -6.6], "rio"],
-    ["Alicante", [38.35, -0.48], "lugar"], ["Valencia", [39.47, -0.38], "lugar"], ["Cartagena", [37.6, -0.98], "lugar"],
-    ["Cádiz", [36.53, -6.29], "lugar"], ["Sevilla", [37.39, -5.98], "lugar"], ["Córdoba", [37.88, -4.78], "lugar"],
-    ["Ibiza", [38.98, 1.43], "lugar"], ["Sagunto", [39.68, -0.27], "lugar"]
+    [T("Mar Mediterráneo"), [37.2, 1.2], "mar"], [T("Océano Atlántico"), [36.4, -8.9], "mar"], [T("Mar de Alborán"), [36.05, -3.6], "mar"],
+    [T("Júcar"), [39.25, -1.55], "rio"], [T("Segura"), [38.2, -1.45], "rio"], [T("Guadalquivir"), [37.75, -4.7], "rio"], [T("Ebro"), [41.5, 0.1], "rio"],
+    [T("Tajo"), [39.85, -4.9], "rio"], [T("Guadiana"), [38.95, -6.6], "rio"],
+    [T("Alicante"), [38.35, -0.48], "lugar"], [T("Valencia"), [39.47, -0.38], "lugar"], [T("Cartagena"), [37.6, -0.98], "lugar"],
+    [T("Cádiz"), [36.53, -6.29], "lugar"], [T("Sevilla"), [37.39, -5.98], "lugar"], [T("Córdoba"), [37.88, -4.78], "lugar"],
+    [T("Ibiza"), [38.98, 1.43], "lugar"], [T("Sagunto"), [39.68, -0.27], "lugar"]
   ];
   function base(id, c, z) {
     var m = L.map(id, { scrollWheelZoom: false, zoomControl: true, minZoom: 4, maxZoom: 10, maxBounds: [[29, -14], [47.5, 14]] }).setView(c, z);
@@ -322,7 +326,7 @@
       return L.marker(r[1], { pane: "base", interactive: false, keyboard: false,
         icon: L.divIcon({ className: "rotulo rotulo-" + r[2], html: "<span>" + r[0] + "</span>", iconSize: [0, 0] }) });
     })).addTo(m);
-    m.attributionControl.addAttribution("Cartografía: Natural Earth (dominio público)");
+    m.attributionControl.addAttribution(T("Cartografía: Natural Earth (dominio público)"));
     window._mapas.push(m);
     return m;
   }
@@ -357,8 +361,8 @@
     $("#relatoSig").addEventListener("click", function () { paso(idx + 1); });
     paso(0);
   } else {
-    $("#mapaHip").innerHTML = '<p style="padding:2rem">El mapa no ha podido cargarse.</p>';
-    $("#mapaRelato").innerHTML = '<p style="padding:2rem">El mapa no ha podido cargarse.</p>';
+    $("#mapaHip").innerHTML = '<p style="padding:2rem">' + T("El mapa no ha podido cargarse.") + '</p>';
+    $("#mapaRelato").innerHTML = '<p style="padding:2rem">' + T("El mapa no ha podido cargarse.") + '</p>';
   }
 
   /* ---------- VII. Akra ---------- */
@@ -366,7 +370,7 @@
     b.addEventListener("click", function () {
       var a = AL.akra[b.dataset.a];
       $$(".akra-btns button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      $("#akraRes").innerHTML = '<div class="bloque"><h4>' + a.t + '</h4><p>' + a.d + '</p></div><div class="bloque obj"><h4>' + (b.dataset.a === "cabo" ? "Lo que se sigue" : "Lo que objeta el autor") + '</h4><p>' + (function (t) { t = t.replace(/^(Objeción del autor|Consecuencia): /, ""); return t.charAt(0).toUpperCase() + t.slice(1); })(a.obj) + '</p></div>';
+      $("#akraRes").innerHTML = '<div class="bloque"><h4>' + a.t + '</h4><p>' + a.d + '</p></div><div class="bloque obj"><h4>' + (b.dataset.a === "cabo" ? T("Lo que se sigue") : T("Lo que objeta el autor")) + '</h4><p>' + (function (t) { t = t.replace(/^[^:]{3,30}: /, ""); return t.charAt(0).toUpperCase() + t.slice(1); })(a.obj) + '</p></div>';
     });
   });
 
@@ -376,7 +380,7 @@
     AL.balanza.forEach(function (a) {
       estado[a.id] = { on: true, w: a.w };
       var d = el("div", { "class": "arg " + a.lado });
-      d.innerHTML = '<input type="checkbox" checked aria-label="Tener en cuenta: ' + a.t + '"><p><b>' + (a.lado === "pro" ? "A favor · " : "En contra · ") + a.t + '</b><small>' + a.d + '</small></p><input type="range" min="1" max="3" value="' + a.w + '" aria-label="Peso del argumento">';
+      d.innerHTML = '<input type="checkbox" checked aria-label="' + T("Tener en cuenta:") + ' ' + a.t + '"><p><b>' + (a.lado === "pro" ? T("A favor") + " · " : T("En contra") + " · ") + a.t + '</b><small>' + a.d + '</small></p><input type="range" min="1" max="3" value="' + a.w + '" aria-label="' + T("Peso del argumento") + '">';
       var ck = d.querySelector("input[type=checkbox]"), rg = d.querySelector("input[type=range]");
       ck.addEventListener("change", function () { estado[a.id].on = ck.checked; d.classList.toggle("off", !ck.checked); calc(); });
       rg.addEventListener("input", function () { estado[a.id].w = +rg.value; calc(); });
@@ -388,11 +392,11 @@
       var t = pro + con, v = t ? pro / t : .5;
       $("#aguja").style.transform = "rotate(" + ((v - .5) * 180) + "deg)";
       $("#arcoPro").setAttribute("stroke-dasharray", (v * 283) + " 400");
-      var m = v >= .75 ? "Para ti, el Tossal es con mucha probabilidad Ákra Leuké." :
-        v >= .58 ? "Te inclinas, como el autor, por el Tossal: más razones aquí que en otro lugar, aunque sin certeza." :
-        v > .42 ? "Para ti la cuestión queda en equilibrio: ni demostrada ni descartada." :
-        v > .25 ? "Te inclinas a pensar que Ákra Leuké estuvo en otro lugar." :
-        "Para ti, Ákra Leuké no estuvo en el Tossal.";
+      var m = v >= .75 ? T("Para ti, el Tossal es con mucha probabilidad Ákra Leuké.") :
+        v >= .58 ? T("Te inclinas, como el autor, por el Tossal: más razones aquí que en otro lugar, aunque sin certeza.") :
+        v > .42 ? T("Para ti la cuestión queda en equilibrio: ni demostrada ni descartada.") :
+        v > .25 ? T("Te inclinas a pensar que Ákra Leuké estuvo en otro lugar.") :
+        T("Para ti, Ákra Leuké no estuvo en el Tossal.");
       $("#balanzaTxt").textContent = m;
     }
     calc();
@@ -412,22 +416,22 @@
     function pinta() {
       if (i >= AL.quiz.length) {
         var n = ok / AL.quiz.length;
-        q.innerHTML = '<p class="qn">Resultado</p><p class="fin">' + ok + ' / ' + AL.quiz.length + '</p><p>' +
-          (n >= .8 ? "Excelente: podrías explicar la tesis en una visita guiada." : n >= .5 ? "Bien: tienes las claves. Vuelve a las salas de las preguntas que fallaste para afinar." : "Vuelve a recorrer las salas: el cuestionario te estará esperando.") +
-          '</p><button type="button" class="btn btn-peq" id="qOtra">Volver a empezar</button>';
+        q.innerHTML = '<p class="qn">' + T("Resultado") + '</p><p class="fin">' + ok + ' / ' + AL.quiz.length + '</p><p>' +
+          (n >= .8 ? T("Excelente: podrías explicar la tesis en una visita guiada.") : n >= .5 ? T("Bien: tienes las claves. Vuelve a las salas de las preguntas que fallaste para afinar.") : T("Vuelve a recorrer las salas: el cuestionario te estará esperando.")) +
+          '</p><button type="button" class="btn btn-peq" id="qOtra">' + T("Volver a empezar") + '</button>';
         $("#qOtra").addEventListener("click", function () { i = 0; ok = 0; pinta(); });
         return;
       }
       var p = AL.quiz[i];
-      q.innerHTML = '<div class="barra-q"><span style="width:' + (i / AL.quiz.length * 100) + '%"></span></div><p class="qn">Pregunta ' + (i + 1) + ' de ' + AL.quiz.length + '</p><h4>' + p.q + '</h4><div class="ops"></div>';
+      q.innerHTML = '<div class="barra-q"><span style="width:' + (i / AL.quiz.length * 100) + '%"></span></div><p class="qn">' + T("Pregunta {n} de {t}").replace("{n}", i + 1).replace("{t}", AL.quiz.length) + '</p><h4>' + p.q + '</h4><div class="ops"></div>';
       var ops = $(".ops", q);
       p.o.forEach(function (o, j) {
         var b = el("button", { type: "button" }, o);
         b.addEventListener("click", function () {
           $$("button", ops).forEach(function (x, k) { x.disabled = true; if (k === p.a) x.classList.add("ok"); });
           if (j === p.a) ok++; else b.classList.add("ko");
-          var ex = el("div", { "class": "exp" }, (j === p.a ? "<b>¡Correcto!</b> " : "<b>No exactamente.</b> ") + p.e);
-          var sg = el("button", { type: "button", "class": "btn btn-peq", style: "margin-top:1rem" }, i + 1 < AL.quiz.length ? "Siguiente" : "Ver resultado");
+          var ex = el("div", { "class": "exp" }, (j === p.a ? "<b>" + T("¡Correcto!") + "</b> " : "<b>" + T("No exactamente.") + "</b> ") + p.e);
+          var sg = el("button", { type: "button", "class": "btn btn-peq", style: "margin-top:1rem" }, i + 1 < AL.quiz.length ? T("Siguiente") : T("Ver resultado"));
           sg.addEventListener("click", function () { i++; pinta(); });
           q.appendChild(ex); q.appendChild(sg); sg.focus();
         });
@@ -451,7 +455,7 @@
 
   /* Glosario */
   var gl = $("#glosario");
-  AL.glosario.slice().sort(function (a, b) { return a[0].localeCompare(b[0], "es"); }).forEach(function (g) {
+  AL.glosario.slice().sort(function (a, b) { return a[0].localeCompare(b[0], LANG); }).forEach(function (g) {
     var d = el("div", { "data-t": (g[0] + " " + g[1]).toLowerCase() }, "<dt>" + g[0] + "</dt><dd>" + g[1] + "</dd>");
     gl.appendChild(d);
   });
@@ -471,6 +475,6 @@
   /* Copiar referencia */
   $("#copiaCita").addEventListener("click", function () {
     var t = $("#cita").textContent, b = this;
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = "Copiada"; setTimeout(function () { b.textContent = "Copiar referencia"; }, 1800); });
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = T("Copiada"); setTimeout(function () { b.textContent = T("Copiar referencia"); }, 1800); });
   });
-})();
+};
