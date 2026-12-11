@@ -34,7 +34,7 @@ i,em{font-style:italic}
 /* ---- barra ---- */
 .barra{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:1.6rem;min-height:64px;padding:0 1.6rem;background:rgba(244,241,234,.95);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linea)}
 .marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--tinta);min-width:max-content;padding-right:1.6rem;margin-right:-.2rem;border-right:1px solid var(--linea);height:40px}
-.marca-emb{width:40px;height:40px;flex:none;border-radius:50%;box-shadow:0 2px 6px rgba(20,30,40,.12);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.marca-emb{width:40px;height:40px;flex:none;border-radius:50%;box-shadow:0 2px 8px rgba(19,47,64,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .marca:hover .marca-emb{transform:scale(1.06)}
 .marca-txt{display:flex;flex-direction:column;line-height:1}
 .marca-es{font-family:var(--ff-t);font-size:1.42rem;font-weight:600;letter-spacing:-.015em;font-variation-settings:"opsz" 72}
