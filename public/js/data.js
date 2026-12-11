@@ -38,10 +38,10 @@ AL.fig = {
   "albufereta-1961": { t: "La Albufereta en enero de 1961: solo unos chalets al pie del Tossal.", f: "Fig. V.66", s: "Vol. I" },
   "albufereta-1965": { t: "La Albufereta en abril de 1965: la urbanización avanza a gran velocidad.", f: "Fig. V.67", s: "Vol. I" },
   "tarradell-pericot-llobregat": { t: "Miquel Tarradell, Lluís Pericot y Enrique Llobregat en 1971.", f: "Fig. V.81a", s: "ATM" },
-  "tossal-1971": { t: "El Tossal de Manises en 1971.", f: "Fig. V.98", s: "Vol. I" },
-  "pinturas-murales": { t: "Pinturas murales romanas recuperadas en la Domus de la Puerta Oriental.", f: "Fig. V.120b", s: "Vol. I" },
+  "tossal-1971": { t: "El Tossal de Manises en 1971, visto desde el edificio Chicharra, entonces en construcción.", f: "Fig. V.98", s: "ATM" },
+  "pinturas-murales": { t: "Pinturas murales de la Domus de la Puerta Oriental, reconstruidas en la Sala de Cultura Romana del MARQ.", f: "Fig. V.120b", s: "ATM" },
   "entrada-1989": { t: "Una de las entradas al yacimiento en 1989: abandono y degradación.", f: "Fig. V.125", s: "ATM" },
-  "yacimiento-1990": { t: "El Tossal en 1990, vista de la Puerta Oriental.", f: "Fig. V.127", s: "ATM" },
+  "yacimiento-1990": { t: "El yacimiento en 1990, cercado ya por los bloques de apartamentos.", f: "Fig. V.126", s: "ATM" },
   "yacimiento-1993": { t: "El yacimiento a finales de 1993 o inicios de 1994, antes de la recuperación.", f: "Fig. V.149", s: "ATM" },
   "gota-fria-1997": { t: "El Tossal el 2 de octubre de 1997, menos de 48 horas después de la gota fría.", f: "Fig. V.163", s: "ATM" },
   "yacimiento-1996": { t: "El Tossal en 1996, acabada la fase de consolidación.", f: "Fig. V.164", s: "Foto Paisajes Españoles" },
@@ -55,7 +55,7 @@ AL.fig = {
   "calle-popilio-hoy": { t: "Vestigios del lado noreste de la calle de Popilio.", f: "Fig. V.211", s: "Vol. I" },
   "calle-popilio-recreacion": { t: "Recreación del lado noreste de la calle de Popilio, desde el mismo punto de vista.", f: "Fig. V.212", s: "Vol. I" },
   "foro-reconstruccion": { t: "Reconstrucción del foro romano de Lucentum tras las excavaciones de la primera década del siglo XXI.", f: "Fig. V.214", s: "Vol. I" },
-  "mano-bronce": { t: "Fragmento de escultura de bronce de gran tamaño: la mano de un emperador.", f: "Fig. V.215", s: "MARQ" },
+  "mano-bronce": { t: "Mano de bronce de una gran estatua, hallada en el foro: empuña una espada cuyo pomo es una doble cabeza de águila. Una pieza sin paralelos.", f: "Fig. V.215", s: "ATM" },
   "esquema-cronoestratigrafico": { t: "Esquema cronoestratigráfico actual del Tossal de Manises y sus principales fases históricas.", f: "Fig. V.216", s: "Vol. I" },
   "plano-fortificacion": { t: "Vestigios conservados de la fortificación prerromana, por tramos.", f: "Fig. VI.3", s: "ATM" },
   "puerta-situacion": { t: "Situación de la puerta oriental de la muralla bárquida (foto de 2022).", f: "Fig. VI.72", s: "ATM" },
@@ -123,10 +123,10 @@ AL.obra = [
 /* ---------- Seis nombres para una ciudad ---------- */
 AL.nombres = [
   { n: "Lucentia", src: "Pomponio Mela (s. I d. C.)", txt: "La forma documentada más antigua. Pertenece al grupo de ciudades tardorrepublicanas acabadas en -tia, como Valentia o Florentia. Para el autor aludiría a un establecimiento militar (castra) de la primera mitad del siglo I a. C." },
-  { n: "Lucentum", src: "Plinio el Viejo (s. I d. C.)", txt: "La más difundida hoy, gracias sobre todo al conde de Lumiares. Concordaría con la palabra municipium: la ciudad ya con estatuto de municipio." },
+  { n: "Lucentum", src: "Plinio el Viejo (s. I d. C.)", txt: "La más difundida hoy, gracias sobre todo al conde de Lumiares. Plinio la cita entre las ciudades de derecho latino («Latinorum Lucentum»). Concordaría con la palabra municipium: la ciudad ya con estatuto de municipio." },
   { n: "Λούκεντον", src: "Ptolomeo (s. II d. C.)", txt: "La versión griega del geógrafo alejandrino, que el autor ha rastreado directamente en los manuscritos vaticanos." },
-  { n: "Lucentis", src: "Inscripción de P. Astranio Venusto", txt: "Aparece en la lápida de un seviro augustal. Para el autor, junto con Lucentes, sería el nombre más «real», el que usaban los propios habitantes en época altoimperial." },
-  { n: "Lucent(—)", src: "Epigrafía", txt: "Forma abreviada o incompleta del nombre conservada en un epígrafe." },
+  { n: "Lucentis", src: "Lápida de P. Astranio Venusto (s. II)", txt: "Apareció en 1978-79 junto a la muralla del Tossal, cuando todos situaban Lucentum en Benalúa, y causó revuelo. Para el autor, junto con Lucentes, sería el nombre más «real» de la ciudad en época altoimperial." },
+  { n: "Lucent(—)", src: "Inscripción de Marco Aurelio y Cómodo (177-180)", txt: "Lápida incompleta hallada en el barranco de San Blas (Benalúa). El autor demuestra que apareció en 1862, no en 1877. Fue la prueba clave para situar durante décadas la ciudad romana en Benalúa y no en el Tossal." },
   { n: "Lucentes", src: "Anónimo de Rávena (s. VIII)", txt: "No es una forma tardía en plural, como se había dicho: que no se convirtiera al ablativo prueba que el anónimo la copió de una fuente mucho más antigua." }
 ];
 
@@ -147,10 +147,11 @@ AL.historia = [
   { y: "c. 1700", e: "ilustracion", t: "Manuel Martí, la oportunidad perdida", d: "El mejor novator valenciano pudo haber cambiado el rumbo de la historiografía local, pero no escribió nada sobre Alicante. Quizá fue él quien pasó a Montfaucon unas inscripciones que, demuestra el autor, procedían de la crónica de los jesuitas." },
   { y: "1776", e: "ilustracion", t: "Lumiares excava: es Lucentum", d: "Los días 12 y 13 de mayo de 1776 Antonio Valcárcel, conde de Lumiares, excava en el Tossal y lo identifica con la Lucentum de Plinio. Acierta, pero según el autor no lo movía solo el conocimiento: respondía a las excavaciones ilicitanas de La Alcudia de meses antes.", img: "antologia-romana" },
   { y: "1782", e: "ilustracion", t: "Viajeros ilustrados", d: "Pérez Bayer y Cavanilles siguen a Lumiares. Pero su influencia en la historiografía local será escasa: durante siglo y medio nadie volverá a excavar en la Albufereta.", img: "plano-laborde" },
-  { y: "1876", e: "xix", t: "Rafael Viravens: vuelta al Barroco", d: "El cronista oficial de la ciudad defiende de nuevo que Alicante fue Ilici, con postulados que encajarían en el siglo XVII." },
-  { y: "c. 1890", e: "xix", t: "Benalúa: Lucentum se muda", d: "Las obras del barrio de Benalúa sacan restos romanos y una inscripción de Marco Aurelio y Cómodo que nombra el municipio. La «gran ciudad» romana se sitúa ahora bajo Alicante, no en la Albufereta. El autor propone para esa inscripción una fecha distinta a la admitida.", img: "inscripcion-marco-aurelio" },
-  { y: "1869", e: "xix", t: "Hübner pone Ákra Leuké en Alicante", d: "El epigrafista alemán, apoyándose en geógrafos de su país, identifica en el CIL II la ciudad de Amílcar con Alicante: Ákra Leuké, Castrum Album y Lucentum significarían lo mismo. Schulten y García y Bellido mantendrán la idea durante décadas." },
-  { y: "1931", e: "pioneros", t: "José Lafuente Vidal excava", d: "Financiado por la Comisión Provincial de Monumentos, busca la fundación de Amílcar. Su interpretación es caótica: sitúa Ákra Leuké en el Benacantil e inventa para el Tossal un nombre inexistente, «Leukon Teichos».", img: "lafuente-excavacion" },
+  { y: "1862", e: "xix", t: "Una lápida en San Blas", d: "Al sacar tierra y piedra en los Antigons para el puerto aparece una inscripción de Marco Aurelio y Cómodo que nombra el municipio de Lucent(…). La tradición la fechaba en 1877; el autor recupera el testimonio de Viravens, que la sitúa quince años antes. Será la prueba para llevar Lucentum a Benalúa.", img: "inscripcion-marco-aurelio" },
+  { y: "1869", e: "xix", t: "Hübner pone Ákra Leuké en Alicante", d: "El epigrafista alemán, apoyándose en geógrafos de su país, identifica en el CIL II la ciudad de Amílcar con Alicante: Ákra Leuké, Castrum Album y Lucentum significarían lo mismo. Schulten y García y Bellido mantendrán la idea durante décadas.", img: "kiepert-1861" },
+  { y: "1876", e: "xix", t: "Rafael Viravens: vuelta al Barroco", d: "El cronista oficial de la ciudad defiende de nuevo que Alicante fue Ilici, con postulados que encajarían en el siglo XVII. Durante siglo y medio, desde Lumiares, nadie excava en la Albufereta." },
+  { y: "1892", e: "xix", t: "Manuel Rico y la gran Lucentum de Benalúa", d: "Con las obras del nuevo barrio de Benalúa afloran construcciones romanas. Rico sitúa allí una Lucentum grande, como antes los cronistas barrocos habían imaginado su Ilici. Su manuscrito tendrá poco eco hasta que Tarradell lo rescate setenta años después." },
+  { y: "1931-33", e: "pioneros", t: "José Lafuente Vidal excava", d: "Financiado por la Comisión Provincial de Monumentos, busca la fundación de Amílcar. Su interpretación es caótica: sitúa Ákra Leuké en el Benacantil e inventa para el Tossal un nombre inexistente, «Leukon Teichos», y llega a explicar «Manises» como «montículo de los Manes».", img: "lafuente-excavacion" },
   { y: "1932", e: "pioneros", t: "Nace el Museo Arqueológico", d: "Se funda en el Palacio Provincial, nutrido en buena parte por los hallazgos del Tossal de Manises." },
   { y: "1934-35", e: "pioneros", t: "Francisco Figueras Pacheco", d: "Excava con rigor estratigráfico y anota cada día en papeletas. Prudente, solo propone que el Tossal es Acra Leuca tras analizar los materiales: los niveles iniciales son púnicos. Su esquema —una ciudad cartaginesa y una romana— coincide en lo básico con el de hoy.", img: "papeleta-figueras" },
   { y: "1948", e: "peligro", t: "IV Congreso Arqueológico del Sudeste", d: "Los congresistas visitan el Tossal. Figueras es aún la autoridad local, aunque la arqueología académica le presta poco crédito.", img: "figueras-congreso-1948" },
@@ -164,13 +165,15 @@ AL.historia = [
   { y: "1970", e: "olvido", t: "Lucentum, otra vez en Benalúa", d: "Tarradell retoma la vieja idea de una gran ciudad romana de unas 30 ha en Benalúa. El «pobre» Tossal no podía ser una ciudad romana.", img: "tarradell-pericot-llobregat" },
   { y: "1973", e: "olvido", t: "Expropiación", d: "El Estado expropia los terrenos privados. Ese año excava J. Gran Aymerich, que sin saberlo descubre parte de la casa de patio triangular.", img: "tossal-1971" },
   { y: "1978-80", e: "olvido", t: "Consolidación… y abandono", d: "Se consolidan estructuras y se recuperan pinturas murales romanas. Después, otra vez el olvido: el yacimiento acaba convertido en una escombrera.", img: "pinturas-murales" },
+  { y: "1978-79", e: "olvido", t: "Una lápida incómoda", d: "Al desbrozar junto a la muralla aparece la inscripción de Publio Astranio Venusto con el nombre LVCENTIS. Causa revuelo, porque entonces había consenso en que Lucentum estaba en Benalúa.", img: "inscripcion-astranio" },
   { y: "fin. 80", e: "olvido", t: "Lucentum vuelve al Tossal, por descarte", d: "Las excavaciones en Benalúa muestran una ocupación esencialmente tardía. Sin alternativa, Lucentum solo podía estar en el Tossal, como había dicho Lumiares dos siglos antes.", img: "entrada-1989" },
   { y: "1990-92", e: "recuperacion", t: "Vuelve la investigación", d: "Limpiezas y excavaciones. Aún no cambian la interpretación, pero en 1992 aparece un nivel de destrucción que inicia el giro.", img: "yacimiento-1990" },
   { y: "1993", e: "recuperacion", t: "Un proyecto para abrirlo a la sociedad", d: "El Museo Arqueológico (con Manuel Olcina) y el Área de Arquitectura de la Diputación (con Rafael Pérez) plantean la recuperación integral.", img: "yacimiento-1993" },
   { y: "1994-98", e: "recuperacion", t: "Consolidación y musealización", d: "En unos tres años efectivos de trabajo el yacimiento se transforma por completo. El autor no conoce un empeño similar en la arqueología española. Se localiza el foro, se excavan termas, la Puerta Oriental, la maqbara islámica y la primera cisterna púnica.", img: "yacimiento-1998" },
   { y: "1997", e: "recuperacion", t: "La gota fría", d: "Una riada se ensaña con el yacimiento en plena recuperación.", img: "gota-fria-1997" },
-  { y: "s. XXI", e: "recuperacion", t: "Se reafirma la nueva lectura", d: "Las campañas confirman la secuencia: primero una fundación bárquida de finales del siglo III a. C.; después, tras un vacío, la ciudad romana.", img: "foro-reconstruccion" },
-  { y: "2017", e: "recuperacion", t: "La Diputación, propietaria", d: "El Estado cede la propiedad del yacimiento a la Diputación de Alicante." },
+  { y: "1998", e: "recuperacion", t: "Abierto al público", d: "En julio de 1998 el yacimiento abre sus puertas, como preveía el proyecto de 1993. En 2000 el nuevo MARQ dedica a Lucentum su Sala de Cultura Romana, con grandes reconstrucciones de la vida cotidiana.", img: "foro-maqueta" },
+  { y: "s. XXI", e: "recuperacion", t: "Se reafirma la nueva lectura", d: "Unos 2.500 m² excavados. Bajo el foro aparece una calle bárquida que se cruza con otra: una ciudad planificada, no un fortín. Se excava el foro completo, el único totalmente visible de las ciudades romanas valencianas, y en él aparece la mano de bronce. La maqbara resulta ser un cementerio emiral (s. VIII-X) con 109 individuos.", img: "foro-reconstruccion" },
+  { y: "2017", e: "recuperacion", t: "La Diputación, propietaria", d: "El 15 de junio de 2017 el Estado cede gratuitamente la propiedad del yacimiento a la Diputación de Alicante." },
   { y: "2023", e: "recuperacion", t: "La tesis", d: "El 25 de abril de 2023 Manuel H. Olcina Doménech defiende su tesis doctoral, dirigida por Lorenzo Abad Casal. En 2024 el MARQ la publica en tres volúmenes.", img: "portada-vol1" }
 ];
 
@@ -197,7 +200,7 @@ AL.ciudad = [
     d: "Las torres se compartimentaron por dentro para soportar pisos y el peso de máquinas de guerra. No tienen paralelo en la arquitectura ibérica contestana.",
     m: "Entre Qart Hadast y Ampurias no hay en la costa una fortificación tan formidable a finales del siglo III a. C. No se pensó contra los iberos, sino para resistir un ejército de tipo helenístico; y en ese momento solo había uno en el Mediterráneo occidental: el de Roma." },
   { id: "artilleria", n: "Proyectiles de catapulta", k: "56 bolaños · 0,45–41 kg", img: "proyectiles",
-    d: "Se conservan 56 proyectiles esféricos de piedra lanzados por catapultas de torsión (ballistae). Muchos son de andesita, una roca volcánica ajena a la colina.",
+    d: "Se conservan 56 proyectiles esféricos de piedra para catapultas de torsión (ballistae). La mayoría son de calcarenita local, pero un grupo notable es de andesita, una roca volcánica que no existe en Alicante: su análisis la sitúa en el entorno de Cartagena, muy probablemente el Cabezo Beaza. Seis aparecieron juntos en la cisterna pegada a la torre VIII, caídos quizá de su piso intermedio.",
     m: "El autor discute si los iberos usaron artillería: en ningún yacimiento ibérico sin relación púnica han aparecido máquinas o proyectiles anteriores a la conquista romana. En el Tossal, en cambio, hay una acumulación sistemática de defensas avanzadas, proyectadas de una sola vez." },
   { id: "casa", n: "La casa de patio triangular", k: "la más púnica de Iberia", img: "casa-patio-actual",
     d: "Una vivienda encajada entre las torres Va y VI y la muralla, con un patio triangular, estancias y una cisterna. Tiene paralelos exactos en el «barrio de Aníbal» de la propia Cartago.",
@@ -218,14 +221,17 @@ AL.ciudad = [
 
 /* ---------- Fases ---------- */
 AL.fases = [
-  { f: "Fase I", d: "Materiales ibéricos (fin s. V – s. III a. C.) sin ocupación en la colina: llegaron con la tierra acarreada para construir la muralla." },
-  { f: "II.1", d: "Fundación: cabañas provisionales de los constructores (huellas de poste), muralla y nivelaciones." },
+  { f: "Fase I", d: "In absentia: materiales ibéricos (fin s. V – s. III a. C.) sin ocupación en la colina; llegaron con la tierra acarreada para la muralla." },
+  { f: "II.1", d: "Ciudad bárquida. Fundación: cabañas provisionales de los constructores, muralla y nivelaciones." },
   { f: "II.2a", d: "Urbanización interior: calles, barrios, casas y cisternas." },
   { f: "II.2b", d: "Reformas y nuevos usos del proyecto inicial; refuerzo defensivo." },
   { f: "II.3", d: "Destrucción violenta, en los últimos años de la Segunda Guerra Púnica." },
-  { f: "Hiato", d: "Vacío de población durante buena parte del siglo II a. C." },
-  { f: "III-V", d: "Asentamiento militar sertoriano, municipio augusteo (Lucentum) y abandono en el siglo III d. C." },
-  { f: "Islam", d: "Maqbara (cementerio) islámica entre las ruinas en los siglos VIII-IX. El nombre sobrevive como Laqant." }
+  { f: "III.1", d: "Abandono: sin trama urbana durante el siglo II a. C." },
+  { f: "III.2-3", d: "Castellum: nueva muralla en las guerras sertorianas; bastión y Puerta Oriental en la guerra entre César y Pompeyo." },
+  { f: "IV-V", d: "Municipium de Lucentum, desde Augusto. Crisis desde finales del s. I d. C. y expolio de sus ruinas desde el s. III." },
+  { f: "VI-VII", d: "Frecuentación ocasional de las ruinas (s. III-V)." },
+  { f: "VIII", d: "Maqbara: cementerio islámico emiral (s. VIII-X). El nombre sobrevive como Laqant." },
+  { f: "IX", d: "Épocas moderna y contemporánea: cultivos, excavaciones y urbanización del entorno." }
 ];
 
 /* ---------- Cadena de transmisión de Diodoro ---------- */
@@ -306,12 +312,12 @@ AL.lugares = [
 /* ---------- Relato de la campaña (mapa narrativo) ---------- */
 AL.relato = [
   { y: "237 a. C.", t: "Desembarco en Gadir", d: "Tras perder Sicilia y Cerdeña y pagar fuertes indemnizaciones a Roma, Cartago necesita plata. Amílcar cruza el Estrecho con su hijo Aníbal, de nueve años, para «recuperar los intereses» (pragmata) de Cartago en Iberia.", c: [36.53, -6.29], z: 6 },
-  { y: "c. 237-235", t: "Hacia las minas de Cástulo", d: "Remonta el Guadalquivir y se hace con la región minera de Cástulo, probablemente pactando con la élite oretana.", c: [38.03, -3.62], z: 6 },
-  { y: "c. 235-231", t: "La tenaza del sureste", d: "Desde Cástulo, por los valles del Guadiana Menor y el Almanzora, alcanza Baria y los distritos argentíferos de Mazarrón y Cartagena. Por el norte, el «Camino de Aníbal» lleva hacia el Júcar.", c: [37.6, -2.0], z: 6 },
-  { y: "235 o 231", t: "Fundación de Ákra Leuké", d: "Para proteger esos territorios y controlar la costa entre el cabo de Palos y el Júcar necesita un puerto propio, seguro y bien comunicado con África: funda una gran ciudad en el Tossal de Manises, frente a un cabo blanco. El autor prefiere la fecha alta.", c: [38.36, -0.44], z: 8 },
-  { y: "229/228", t: "Asedio de Hélike", d: "Asedia Hélike (para el autor, el Castellar de Meca). Envía el grueso del ejército y los elefantes a invernar a Ákra Leuké. El rey de los orisos le traiciona.", c: [38.86, -1.10], z: 8 },
-  { y: "229/228", t: "Muerte en el gran río", d: "Para salvar a sus hijos, que huyen al sur por el valle del Vinalopó hacia Ákra Leuké, Amílcar atrae a sus perseguidores hacia el norte y muere arrastrado por el Júcar.", c: [39.23, -1.06], z: 8 },
-  { y: "228-221", t: "Asdrúbal y Qart Hadast", d: "Su yerno Asdrúbal se dirige a Ákra Leuké con más de cien elefantes, castiga a los culpables, somete doce ciudades y funda junto al mar Cartago Nova.", c: [37.6, -0.99], z: 7 },
+  { y: "Primeros años", t: "Hacia las minas de Cástulo", d: "Remonta el Guadalquivir y se hace con la región minera de Cástulo, probablemente pactando con la élite oretana.", c: [38.03, -3.62], z: 6 },
+  { y: "Años siguientes", t: "La tenaza del sureste", d: "Desde Cástulo, por los valles del Guadiana Menor y el Almanzora, alcanza Baria y los distritos argentíferos de Mazarrón y Cartagena. Por el norte, el «Camino de Aníbal» lleva hacia el Júcar.", c: [37.6, -2.0], z: 6 },
+  { y: "235 o 231 a. C.", t: "Fundación de Ákra Leuké", d: "Para proteger esos territorios y controlar la costa entre el cabo de Palos y el Júcar necesita un puerto propio, seguro y bien comunicado con África: funda una gran ciudad en el Tossal de Manises, frente a un cabo blanco. El autor prefiere la fecha alta.", c: [38.36, -0.44], z: 8 },
+  { y: "229/228 a. C.", t: "Asedio de Hélike", d: "Asedia Hélike (para el autor, el Castellar de Meca). Envía el grueso del ejército y los elefantes a invernar a Ákra Leuké. El rey de los orisos le traiciona.", c: [38.86, -1.10], z: 8 },
+  { y: "229/228 a. C.", t: "Muerte en el gran río", d: "Para salvar a sus hijos, que huyen al sur por el valle del Vinalopó hacia Ákra Leuké, Amílcar atrae a sus perseguidores hacia el norte y muere arrastrado por el Júcar.", c: [39.23, -1.06], z: 8 },
+  { y: "228-221 a. C.", t: "Asdrúbal y Qart Hadast", d: "Su yerno Asdrúbal se dirige a Ákra Leuké con más de cien elefantes, castiga a los culpables, somete doce ciudades y funda junto al mar Cartago Nova.", c: [37.6, -0.99], z: 7 },
   { y: "209 a. C.", t: "Roma toma Cartagena", d: "Escipión parte del campamento del Sucro y toma Qart Hadast por sorpresa. Después caen las plazas fieles a Cartago. La ciudad del Tossal arde y se abandona.", c: [38.2, -0.7], z: 7 }
 ];
 
@@ -338,11 +344,11 @@ AL.personas = [
   { n: "Juan Tzetzes", r: "Erudito bizantino (s. XII)", d: "Último lector del Diodoro completo; sitúa la muerte de Amílcar en el «Ebro».", g: "antig" },
   { n: "Conde de Lumiares", r: "Antonio Valcárcel, ilustrado alicantino", d: "Primer estudioso que trata con cuidado el yacimiento y lo identifica con Lucentum. Excavó en 1776.", g: "mod" },
   { n: "Marqués de Mondéjar", r: "Gaspar Ibáñez de Segovia, erudito (s. XVII)", d: "Primero en plantear que el Castrum Altum de Livio era Album, medio siglo antes que Drakenborch.", g: "mod" },
-  { n: "Emil Hübner", r: "Epigrafista alemán (1834-1901)", d: "Fijó en el CIL II la equivalencia Ákra Leuké = Castrum Album = Lucentum = Alicante.", g: "mod" },
+  { n: "Emil Hübner", r: "Epigrafista alemán (s. XIX)", d: "Fijó en el CIL II la equivalencia Ákra Leuké = Castrum Album = Lucentum = Alicante.", g: "mod" },
   { n: "José Lafuente Vidal", r: "Erudito alicantino", d: "Excavó en 1931-1933; obsesionado con probar la fundación de Amílcar, llegó a inventar leyendas epigráficas.", g: "cont" },
   { n: "Francisco Figueras Pacheco", r: "Polígrafo alicantino", d: "Excavó en 1934-35 con rigor estratigráfico. Su obra, olvidada durante décadas, ha sido reivindicada.", g: "cont" },
   { n: "Solveig Nordström", r: "Arqueóloga sueca (n. 1922)", d: "Discípula de Lafuente. Protagonista de una leyenda de salvación del yacimiento que el autor no puede documentar.", g: "cont" },
-  { n: "Miquel Tarradell", r: "Arqueólogo catalán (1920-1995)", d: "Excavó en 1958, 1965 y 1966-67. Convirtió el Tossal en un poblado ibérico y llevó Lucentum a Benalúa.", g: "cont" },
+  { n: "Miquel Tarradell", r: "Arqueólogo catalán", d: "Excavó en 1958, 1965 y 1966-67. Convirtió el Tossal en un poblado ibérico y llevó Lucentum a Benalúa.", g: "cont" },
   { n: "Enrique Llobregat", r: "Director del Museo (desde 1966)", d: "Discípulo de Tarradell, desmontó la tesis cartaginesa de los eruditos alicantinos.", g: "cont" },
   { n: "G. V. Sumner", r: "Historiador (1968)", d: "Sumner situó Ákra Leuké y Hélike en el Alto Guadalquivir; su tesis fue aceptada casi unánimemente.", g: "cont" },
   { n: "Lorenzo Abad Casal", r: "Catedrático de Arqueología", d: "Director de la tesis. Reivindicó en 1993 que Lucentum estaba en el Tossal.", g: "cont" },
@@ -369,8 +375,10 @@ AL.glosario = [
   ["Hélike", "Ciudad asediada por Amílcar antes de su muerte. Para el autor, la misma que el Castrum Altum de Livio, en el Castellar de Meca."],
   ["Hiato", "Interrupción del poblamiento de un lugar."],
   ["Iberus", "Nombre antiguo del Ebro… y, sostiene el autor, también del Júcar en ciertos pasajes de la Segunda Guerra Púnica."],
-  ["Maqbara", "Cementerio islámico. Ocupó las ruinas del Tossal en los siglos VIII-IX."],
+  ["Maqbara", "Cementerio islámico. Ocupó las ruinas del Tossal en época emiral (s. VIII-X): 109 individuos, casi todos con rito islámico."],
+  ["Manises", "Plural de manisa, ‘azulejo’ en valenciano. Tossal de Manises sería la «colina de los tiestos», por la cerámica que afloraba en superficie."],
   ["Municipium", "Ciudad con estatuto jurídico romano. Lucentum lo obtuvo con Augusto."],
+  ["Castellum", "Recinto militar fortificado. En el Tossal, el asentamiento del siglo I a. C., anterior al municipio romano."],
   ["Oppidum", "Asentamiento fortificado de cierta entidad, en especial en el mundo ibérico."],
   ["Opus signinum", "Pavimento de mortero de cal con fragmentos cerámicos."],
   ["Pragmata", "Palabra de Polibio para lo que Amílcar fue a «recuperar» en Iberia: intereses, asuntos de Estado. Para el autor, ante todo la plata."],

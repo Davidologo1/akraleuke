@@ -177,7 +177,7 @@
 
   var fases = $("#fases");
   AL.fases.forEach(function (f) {
-    fases.appendChild(el("div", { "class": "fase" + (/^II/.test(f.f) ? " punica" : "") }, "<b>" + f.f + "</b>" + f.d));
+    fases.appendChild(el("div", { "class": "fase" + (/^II\./.test(f.f) ? " punica" : "") }, "<b>" + f.f + "</b>" + f.d));
   });
 
   /* ---------- VI. Diodoro ---------- */
