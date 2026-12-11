@@ -351,7 +351,8 @@ figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.6rem;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}.aparece{opacity:1;transform:none}}
 
 /* responsive */
-@media (max-width:1100px){
+@media (max-width:1520px){.nav a{font-size:.86rem;padding:.32rem .42rem}.barra{gap:.7rem}}
+@media (max-width:1240px){
   .nav{position:fixed;top:58px;left:0;right:0;flex-direction:column;background:var(--cal);padding:1rem;border-bottom:1px solid var(--linea);display:none}
   .nav.abierta{display:flex}
   .menu-btn{display:block;margin-left:auto}
@@ -444,12 +445,19 @@ figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.6rem;line-height:1.5}
   .punto{width:28px;height:28px;font-size:.78rem}
   .fuego-item{grid-template-columns:120px minmax(0,1fr)}
   #muralla .explora-lista{max-height:none}
-  .reloj-eje,.reloj-cuerpo{margin-left:170px}
-  .reloj-n{width:160px;font-size:.78rem}
-  .reloj-g{margin-left:-170px}
+  .reloj{padding:1rem .9rem 1.2rem}
+  .reloj-eje,.reloj-cuerpo{margin-left:0;min-width:0}
+  .reloj-g{margin-left:0}
+  .reloj-fila{height:auto;margin-bottom:.55rem}
+  .reloj-n{position:relative;z-index:2;transform:none;width:auto;text-align:left;display:inline-block;margin:0 0 .2rem;font-size:.82rem;background:var(--papel);padding-right:.3rem}
+  .reloj-g{position:relative;z-index:2}
+  .reloj-pista{position:relative;height:22px}
+  .barra-r{top:2px}
+  .reloj-eje span{font-size:.72rem}
+  .hito-r span{font-size:.68rem}
 }
 
-.banda.b0 span{left:auto;right:3px;transform:none}
+.banda.b0 span{left:50%;transform:translateX(-50%)}
 .banda.b1 span{left:3px;transform:none}
 .plano-barrios{grid-template-areas:"caja panel" "ley panel"}
 .plano-caja{grid-area:caja}.plano-panel{grid-area:panel}.plano-ley{grid-area:ley}

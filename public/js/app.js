@@ -248,8 +248,8 @@
         h += '<div class="reloj-fila"><span class="reloj-n">' + it.n + '</span><div class="reloj-pista"><button type="button" class="barra-r g' + gi + '" data-g="' + gi + '" data-i="' + ii + '" style="left:' + pos(it.a) + '%;width:' + (pos(it.b) - pos(it.a)) + '%" aria-label="' + esc(it.n) + ': ' + it.a + '-' + it.b + ' a. C."></button></div></div>';
       });
     });
-    h += '</div><p class="reloj-ley"><span class="ley-b"></span>Bandas: fundación y destrucción de la ciudad · <span class="ley-l"></span>' +
-      R.hitos.map(function (m) { return m[0] + ': ' + m[1]; }).join(' · ') + '</p>';
+    h += '</div><p class="reloj-ley"><span class="ley-b"></span>Vida de la ciudad según la cerámica: las tres últimas décadas del siglo III a. C. · <span class="ley-l"></span>' +
+      R.hitos.map(function (m) { return m[0] + ': ' + m[1]; }).join(' · ') + '<br>Las barras muestran las fechas de fabricación aproximadas de cada producción, según la tesis y la bibliografía que cita. Años antes de Cristo.</p>';
     rel.innerHTML = h;
     function verBarra(b) {
       var it = R.grupos[b.dataset.g].items[b.dataset.i];
@@ -398,7 +398,7 @@
       if (i >= AL.quiz.length) {
         var n = ok / AL.quiz.length;
         q.innerHTML = '<p class="qn">Resultado</p><p class="fin">' + ok + ' / ' + AL.quiz.length + '</p><p>' +
-          (n >= .8 ? "Excelente: podrías explicar la tesis en una visita guiada." : n >= .5 ? "Bien: tienes las claves. Repasa las salas VII y VIII para afinar." : "Vuelve a recorrer las salas: el cuestionario te estará esperando.") +
+          (n >= .8 ? "Excelente: podrías explicar la tesis en una visita guiada." : n >= .5 ? "Bien: tienes las claves. Vuelve a las salas de las preguntas que fallaste para afinar." : "Vuelve a recorrer las salas: el cuestionario te estará esperando.") +
           '</p><button type="button" class="btn btn-peq" id="qOtra">Volver a empezar</button>';
         $("#qOtra").addEventListener("click", function () { i = 0; ok = 0; pinta(); });
         return;

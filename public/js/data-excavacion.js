@@ -121,14 +121,14 @@ AL.barrios = [
     d: "Casas a ambos lados de la calle I. Se conocen sus fachadas: zócalos de mampostería con alzados de adobe y puertas de 1,40 m.",
     m: "Una pared caída conservaba seis hiladas de adobe. En la fase II.2b se añadieron bancos o aceras ante las fachadas y la calle I se estrechó a 3,47 m." },
   { id: "b3", n: "Barrio 3 y la Casa del Incendio", x: 63.9, y: 42.4, img: "casa-incendio-sala",
-    d: "Entre las torres IX y VIII. Una casa de al menos cinco estancias: un vestíbulo, un corredor de casi 11 m y tres salas contra la muralla. La principal tenía un gran hogar circular de 1,28 m y un banco de adobe con vasar.",
-    m: "Su planta, el hogar y la acumulación de grandes vasos pintados hacen pensar en un lugar de reunión de las élites ibéricas, como el recinto 116 del Castellet de Banyoles (Tivissa). En la estancia I, junto a la torre IX, hubo una pequeña almazara o lagar en la que se reutilizó un molino." },
+    d: "Adosada a la muralla entre las torres IX y VIII. Se conocen cinco habitaciones, aunque no la planta completa. Desde un vestíbulo (estancia XI), un corredor de 10,92 m lleva a tres salas contra la muralla. La principal (IIIA-B) tenía en el centro un gran hogar casi circular, de 1,28 × 1,17 m, y un banco de adobes con una pequeña pileta a modo de vasar.",
+    m: "El autor ve en ella una mezcla de elementos indígenas y foráneos. El pasillo que distribuye las salas y la gran sala con hogar recuerdan al recinto 116 del Castellet de Banyoles (Tivissa), un espacio comunitario de reunión. La acumulación de vasos pintados singulares remite al departamento F1 de La Serreta, un lugar de culto restringido a las élites. En la vecina estancia I, que no se sabe si formaba parte de la casa, hubo una pequeña almazara o lagar con un molino reutilizado en su pared." },
   { id: "b4", n: "Barrio 4", x: 76.7, y: 69.4, img: "potro",
     d: "Entre las torres VIII y VI, con estancias alargadas y oblicuas a la muralla, quizá almacenes. Junto a la muralla se enterró un potro de 12 a 15 meses, decapitado y cubierto con tres losas.",
     m: "Es un sacrificio ritual único por ahora en la ciudad. En la estancia X se enterraron, tumbadas, dos ánforas completas T-5.2.3.1; en la cima apareció otra enterrada en vertical, y Figueras halló una cuarta en 1934. El barrio se organiza alrededor del Patio de la Atarjea." },
   { id: "b5", n: "Barrio 5: la casa púnica", x: 84.4, y: 77.1, img: "casa-patio-actual",
-    d: "La casa de patio triangular, entre las torres Va y VI, con la cisterna I. Se construyó a la vez que la muralla.",
-    m: "Es la estructura no militar más púnica de la Península Ibérica, con paralelos exactos en el barrio de Aníbal de Cartago." },
+    d: "La casa de patio triangular, entre las torres Va y VI, de unos 50 m² como mínimo. Se construyó a la vez que la muralla. Una puerta de 1,2 m daba a la sala principal (29,2 m²), con suelo de mortero de cal (opus signinum) apoyado en vigas sobre la cisterna I. Al norte, un patio descubierto de 8 m², pavimentado con un auténtico hormigón.",
+    m: "El agua bajaba por una tubería desde la terraza de la torre VI a un pozo de decantación y de ahí a la cisterna «a bagnarola», de 4,88 m de largo y 4,2 m de profundidad (unos 27 m³), con la boca de limpieza en el patio. Es la misma disposición que en el barrio de Aníbal de Cartago, con paralelos prácticamente exactos: el autor la considera la construcción no militar más púnica de la Península Ibérica. Apenas sufrió en la destrucción. Su cisterna siguió recibiendo agua sin que nadie la limpiara y acumuló 2,5 m de finas capas de arena y limo durante el siglo II a. C." },
   { id: "b6", n: "Barrio 6", x: 52.2, y: 57.3, img: "cisterna-iii",
     d: "Una fila de estancias abiertas a un espacio común. En la estancia XV, una cisterna privada de 2 × 2,2 m y 2,3 m de profundidad recogía el agua del tejado de la casa.",
     m: "Es la única cisterna de uso privado. Su enlucido conserva ocho marcas del nivel del agua. Tenía una cubeta para decantar la suciedad antes de que el agua entrara al depósito y un aliviadero que vertía al espacio común." },
@@ -137,7 +137,7 @@ AL.barrios = [
     m: "En la fase II.2b la Casa del Incendio se amplió dos metros a costa del Ambiente XII, que quedó partido en dos." },
   { id: "b7", n: "Barrio 7: la cima", x: 36.7, y: 4.5, fuera: "↑ cima", img: "cima-barrio7",
     d: "Dos estancias en lo más alto, bajo la Domus del mosaico, con un suelo empedrado sobre arcillas traídas de fuera y el tiro de un horno de adobe.",
-    m: "Aquí apareció, enterrada en vertical, el ánfora T-7.1.1.2 que en los años noventa hizo pensar en una ocupación anterior. Hoy se sabe que es siciliana, de 270-240 a. C.: no hubo poblado previo. Es la única zona de la ciudad sin huellas de incendio." },
+    m: "Aquí apareció, enterrada en vertical, el ánfora T-7.1.1.2 que en los años noventa hizo pensar en una ocupación anterior. Hoy se sabe que es siciliana, de 270-240 a. C.: no hubo poblado previo. En este barrio no hay huellas de incendio: la destrucción no golpeó igual en toda la ciudad." },
   { id: "puerta", n: "La puerta principal", x: 34.4, y: 12.1, img: "puerta-propuesta",
     d: "La calle II, el eje principal, se dirigía hacia una puerta en la muralla oriental, al norte de la torre IX. Allí llega también el camino de carros tallado en la roca.",
     m: "La estratigrafía de 2018-2019 apunta a ella, pero aún no se ha excavado. El autor propone una segunda puerta, lateral, junto a la torre II, en el lado sur." },
@@ -149,7 +149,7 @@ AL.barrios = [
 /* ---------- La ciudad se prepara para la guerra (fase II.2b) ---------- */
 AL.guerra = [
   { n: "Cuatro cajones macizos", d: "Junto a la torre VIII se rellenan 12,6 m de espacio interior con cuatro cuerpos cerrados que engrosan la muralla: una plataforma para tropas e incluso artillería." },
-  { n: "Una casa que se desplaza", d: "La Casa del Incendio pierde sus salas junto a la muralla y se amplía dos metros hacia el espacio común. Se tapia un vano y se levanta una caja de escalera hacia un piso alto." },
+  { n: "Una casa que se desplaza", d: "La Casa del Incendio pierde la franja junto a la muralla, ocupada por los cajones, y desplaza su fachada unos dos metros hacia el espacio común. Se tapia un vano y se levanta una caja de escalera hacia un piso alto." },
   { n: "Una plataforma artillera", d: "El Patio de la Atarjea se anula con una plataforma de mampostería, quizá para una máquina de guerra." },
   { n: "Calles más estrechas", d: "Bancos y aceras invaden la calle I, que pasa de 4 a 3,47 m." },
   { n: "Agua a toda costa", d: "La cisterna II recibe un nuevo enlucido y luego 62 remiendos apresurados; la III, un enlucido cuidadoso." },
@@ -167,21 +167,21 @@ AL.fuego = [
 /* ---------- Reloj cerámico (años a. C.) ---------- */
 AL.reloj = {
   from: 450, to: 150,
-  hitos: [[237, "Amílcar en Gadir"], [228, "Qart Hadast"], [209, "Toma de Cartagena"]],
-  bandas: [[225, 218, "Fundación"], [210, 200, "Destrucción"]],
+  hitos: [[237, "Amílcar desembarca en Gadir"], [229, "muerte de Amílcar (invierno de 229/228)"], [209, "Roma toma Cartagena"]],
+  bandas: [[230, 200, "Vida de la ciudad"]],
   grupos: [
     { g: "En los rellenos de la fundación", items: [
-      { n: "Barniz negro púnico (L. 23, L. 28ab)", a: 250, b: 200, d: "Plato de pescado y copita de una koiné púnico-helenística del Mediterráneo central. En el área de Cartago son propios de la segunda mitad del siglo III a. C." },
-      { n: "Pequeñas Estampillas (L. 27ab y otras)", a: 350, b: 200, d: "Vajilla romano-lacial. Nueve bordes en la muralla; la misma producción está en la fundación de la muralla de La Milagrosa (Cartagena)." },
-      { n: "Ánfora centromediterránea T-5.2.3.2", a: 250, b: 200, d: "Hoy se sabe que empezó a producirse a mediados del siglo III a. C., en Sicilia y el norte de Túnez." },
-      { n: "Ánfora ebusitana T-8.1.3.1", a: 250, b: 200, d: "Fabricada en Ibiza entre 250 y 200 a. C. Aparece en la fundación de la Casa del Incendio y de la calle 2." },
-      { n: "Campaniense A antigua (L. 36, L. 45, L. 34b)", a: 225, b: 150, d: "La pieza clave: por convención, su producción masiva arranca hacia 225-220 a. C. Solo hay tres fragmentos, pero fijan el inicio de la ciudad, igual que en La Milagrosa (228-221 a. C.)." }
+      { n: "Barniz negro púnico (L. 23, L. 28ab)", a: 250, b: 200, d: "Un plato de pescado y una copita en las primeras nivelaciones, antes incluso de la muralla. Son de una vajilla púnico-helenística del Mediterráneo central. En el área de Cartago el plato es propio de la segunda mitad del siglo III a. C., y la copita sustituye a su modelo ático sobre todo desde mediados de ese siglo." },
+      { n: "Pequeñas Estampillas (L. 27ab y otras)", a: 375, b: 200, d: "Vajilla de barniz negro del Lacio y Roma, iniciada en el siglo IV a. C. y fabricada hasta finales del III. Nueve bordes en los rellenos de la muralla, cinco de ellos cuencos L. 27ab; el mismo cuenco aparece en la fundación de la muralla de La Milagrosa (Cartagena). Ya no aparece en la urbanización interior." },
+      { n: "Ánfora centromediterránea T-5.2.3.2", a: 250, b: 200, d: "Se databa en el último tercio del siglo III a. C. y servía para fechar el inicio del Tossal. Hoy se sabe que empezó a producirse a mediados de ese siglo, en Sicilia (Selinunte, Lilibeo) y el norte de Túnez: por sí sola ya no precisa tanto." },
+      { n: "Ánfora ebusitana T-8.1.3.1", a: 250, b: 200, d: "Fabricada en Ibiza entre 250 y 200 a. C. Dos ejemplares: en la fundación de la Casa del Incendio y en el primer suelo de la calle 2. Después será el ánfora ebusitana dominante." },
+      { n: "Campaniense A antigua (L. 36, L. 45, L. 34b)", a: 225, b: 150, d: "La pieza clave. Solo hay tres fragmentos, uno en cada momento de la fundación: L. 45 en las nivelaciones, L. 36 en el antemural y L. 34b en el primer suelo de la calle 2. Por convención, su producción masiva arranca hacia 225-220 a. C. El autor advierte que esa fecha debería revisarse: en la muralla de La Milagrosa, fechada en 228-221 a. C., esta vajilla ya es abundante." }
     ]},
     { g: "En el nivel de destrucción", items: [
-      { n: "Campaniense A antigua, ya dominante", a: 225, b: 150, d: "De ser casi ausente pasa a ser la vajilla de mesa principal, con buena parte de su repertorio de formas." },
-      { n: "Ánfora del Estrecho T-9.1.1.1", a: 230, b: 150, d: "Se fabrica desde el último tercio o cuarto del siglo III a. C.; aparece también en la destrucción de Baria." },
-      { n: "Ánfora ebusitana T-8.1.3.2", a: 210, b: 150, d: "La que marca el final: se documenta desde el último decenio del siglo III a. C." },
-      { n: "Cerámica ibérica figurada, estilo narrativo", a: 225, b: 190, d: "Pithoi, kalathoi y oinocoes con jinetes y frisos vegetales, emparentados con La Serreta y Edeta." },
+      { n: "Campaniense A antigua, ya dominante", a: 225, b: 150, d: "De tres fragmentos en la fundación pasa a ser la vajilla de mesa principal: una docena de formas, casi todo el repertorio de su fase antigua." },
+      { n: "Ánfora del Estrecho T-9.1.1.1", a: 230, b: 150, d: "Antes se tenía por un ánfora del siglo II a. C.; hoy se sabe que se fabrica desde el último tercio o cuarto del III. En el Tossal aparece ya antes de la destrucción, en un banco junto a la cisterna III. También está en la destrucción de Baria (Villaricos)." },
+      { n: "Ánfora ebusitana T-8.1.3.2", a: 210, b: 150, d: "La que marca el final. Las ánforas ebusitanas siguen dominadas por la T-8.1.3.1, pero ya hay una T-8.1.3.2, su sucesora, que se documenta desde el último decenio del siglo III a. C. En la calle I, los últimos suelos muestran bordes a medio camino entre los dos tipos." },
+      { n: "Cerámica ibérica figurada, estilo narrativo", a: 225, b: 200, d: "Pithoi, kalathoi y oinocoes con frisos de hojas, flores y figuras, sobre todo en la Casa del Incendio; destaca un gran pithos con un jinete. Las figuras no aparecen antes en el yacimiento. Son propias de finales del siglo III a. C. y emparentan con La Serreta y Llíria." },
       { n: "Imitación de crátera griega (una reliquia)", a: 425, b: 350, d: "Fabricada entre finales del siglo V y mediados del IV a. C.: llevaba más de siglo y medio en uso cuando se rompió." }
     ]}
   ]
