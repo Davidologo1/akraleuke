@@ -311,31 +311,18 @@
     ["Ibiza", [38.98, 1.43], "lugar"], ["Sagunto", [39.68, -0.27], "lugar"]
   ];
   function base(id, c, z) {
-    var m = L.map(id, { scrollWheelZoom: false, zoomControl: true }).setView(c, z);
-    // Cartografía propia: siempre visible, por debajo de las teselas
+    var m = L.map(id, { scrollWheelZoom: false, zoomControl: true, minZoom: 4, maxZoom: 10, maxBounds: [[29, -14], [47.5, 14]] }).setView(c, z);
+    // Cartografía propia (Natural Earth): no depende de servicios externos
     m.createPane("base"); m.getPane("base").style.zIndex = 150;
     if (window.AL_BASE) {
       L.geoJSON(AL_BASE.tierra, { pane: "base", interactive: false, style: { color: "#a89c84", weight: 1, fillColor: "#f1ece0", fillOpacity: 1 } }).addTo(m);
       L.geoJSON(AL_BASE.rios, { pane: "base", interactive: false, style: { color: "#6f9fb6", weight: 1.3, opacity: .9 } }).addTo(m);
     }
-    var etiquetas = L.layerGroup(rotulos.map(function (r) {
+    L.layerGroup(rotulos.map(function (r) {
       return L.marker(r[1], { pane: "base", interactive: false, keyboard: false,
         icon: L.divIcon({ className: "rotulo rotulo-" + r[2], html: "<span>" + r[0] + "</span>", iconSize: [0, 0] }) });
-    }));
-    var capa = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: "abcd", maxZoom: 18
-    }).addTo(m);
-    var fallos = 0, cargadas = 0;
-    capa.on("tileload", function () { cargadas++; });
-    capa.on("tileerror", function () {
-      fallos++;
-      if (fallos >= 3 && cargadas === 0 && m.hasLayer(capa)) {
-        m.removeLayer(capa);
-        etiquetas.addTo(m);
-        m.attributionControl.addAttribution("Cartografía base: Natural Earth");
-      }
-    });
+    })).addTo(m);
+    m.attributionControl.addAttribution("Cartografía: Natural Earth (dominio público)");
     window._mapas.push(m);
     return m;
   }
