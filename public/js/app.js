@@ -302,12 +302,40 @@
   /* ---------- Mapas ---------- */
   window._mapas = [];
   var hayLeaflet = typeof L !== "undefined";
+  var rotulos = [
+    ["Mar Mediterráneo", [37.2, 1.2], "mar"], ["Océano Atlántico", [36.4, -8.9], "mar"], ["Mar de Alborán", [36.05, -3.6], "mar"],
+    ["Júcar", [39.25, -1.55], "rio"], ["Segura", [38.2, -1.45], "rio"], ["Guadalquivir", [37.75, -4.7], "rio"], ["Ebro", [41.5, 0.1], "rio"],
+    ["Tajo", [39.85, -4.9], "rio"], ["Guadiana", [38.95, -6.6], "rio"],
+    ["Alicante", [38.35, -0.48], "lugar"], ["Valencia", [39.47, -0.38], "lugar"], ["Cartagena", [37.6, -0.98], "lugar"],
+    ["Cádiz", [36.53, -6.29], "lugar"], ["Sevilla", [37.39, -5.98], "lugar"], ["Córdoba", [37.88, -4.78], "lugar"],
+    ["Ibiza", [38.98, 1.43], "lugar"], ["Sagunto", [39.68, -0.27], "lugar"]
+  ];
   function base(id, c, z) {
     var m = L.map(id, { scrollWheelZoom: false, zoomControl: true }).setView(c, z);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    // Cartografía propia: siempre visible, por debajo de las teselas
+    m.createPane("base"); m.getPane("base").style.zIndex = 150;
+    if (window.AL_BASE) {
+      L.geoJSON(AL_BASE.tierra, { pane: "base", interactive: false, style: { color: "#a89c84", weight: 1, fillColor: "#f1ece0", fillOpacity: 1 } }).addTo(m);
+      L.geoJSON(AL_BASE.rios, { pane: "base", interactive: false, style: { color: "#6f9fb6", weight: 1.3, opacity: .9 } }).addTo(m);
+    }
+    var etiquetas = L.layerGroup(rotulos.map(function (r) {
+      return L.marker(r[1], { pane: "base", interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "rotulo rotulo-" + r[2], html: "<span>" + r[0] + "</span>", iconSize: [0, 0] }) });
+    }));
+    var capa = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
       subdomains: "abcd", maxZoom: 18
     }).addTo(m);
+    var fallos = 0, cargadas = 0;
+    capa.on("tileload", function () { cargadas++; });
+    capa.on("tileerror", function () {
+      fallos++;
+      if (fallos >= 3 && cargadas === 0 && m.hasLayer(capa)) {
+        m.removeLayer(capa);
+        etiquetas.addTo(m);
+        m.attributionControl.addAttribution("Cartografía base: Natural Earth");
+      }
+    });
     window._mapas.push(m);
     return m;
   }

@@ -230,7 +230,7 @@ figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.6rem;line-height:1.5}
 .altum-res b{color:var(--mar2)}
 
 /* mapa */
-.mapa{height:540px;border-radius:var(--r);box-shadow:var(--sombra);z-index:1;background:#dfe7ea}
+.mapa{height:540px;border-radius:var(--r);box-shadow:var(--sombra);z-index:1;background:#cfe1e8}
 .mapa-leyenda{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.9rem;margin-bottom:.8rem;color:var(--tinta2)}
 .ley::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:.4rem;vertical-align:-1px}
 .ley.clave::before{background:var(--terra)}
@@ -469,3 +469,8 @@ figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.6rem;line-height:1.5}
 @media (max-width:860px){.plano-barrios{grid-template-areas:"caja" "ley" "panel"}}
 
 .punto em{position:absolute;left:115%;top:50%;transform:translateY(-50%);font-style:normal;font-size:.72rem;background:var(--mar2);color:#fff;border-radius:4px;padding:.05rem .35rem;white-space:nowrap}
+
+.rotulo span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-family:var(--ff);text-shadow:0 0 3px #f1ece0,0 0 3px #f1ece0}
+.rotulo-mar span{font-family:var(--ff-t);font-style:italic;font-size:.85rem;color:#4f7d93;letter-spacing:.12em;text-shadow:none}
+.rotulo-rio span{font-style:italic;font-size:.72rem;color:#4f86a0}
+.rotulo-lugar span{font-size:.74rem;color:#6b6252;transform:translate(11px,-50%)}
