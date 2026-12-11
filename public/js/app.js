@@ -33,20 +33,102 @@ window.ALapp = function () {
   var nav = $("#nav"), mb = $("#menuBtn");
   mb.addEventListener("click", function () { var o = nav.classList.toggle("abierta"); mb.setAttribute("aria-expanded", o); });
   $$("#nav a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("abierta"); mb.setAttribute("aria-expanded", false); }); });
-  var prog = $("#progreso");
-  window.addEventListener("scroll", function () {
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, { passive: true });
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) {
-        if (en.isIntersecting) {
-          $$("#nav a").forEach(function (a) { a.classList.toggle("activa", a.getAttribute("href") === "#" + en.target.id); });
-        }
+  /* Progreso coordinado con las salas: la barra termina bajo el apartado en que se está leyendo */
+  var prog = $("#progreso"), pBarra = $("#barra"), pMarcas = $("#progMarcas"), pActual = $("#menuActual");
+  var pEnl = $$("#nav a"), pSalas = pEnl.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var pActivo = -2, pTops = [], pFin = 0, hB = 64;
+  function medir() {
+    hB = pBarra.offsetHeight; pMarcas.dataset.w = "";
+    document.documentElement.style.setProperty("--barra-h", hB + "px");
+    pTops = pSalas.map(function (s) { return s.getBoundingClientRect().top + window.scrollY; });
+    var de = document.documentElement;
+    pFin = de.scrollHeight - de.clientHeight + hB;
+    pintar();
+  }
+  function enLinea() { return getComputedStyle(nav).position !== "fixed"; }
+  function pintar() {
+    var y = window.scrollY + hB + 1, n = pSalas.length, i = -1;
+    for (var k = 0; k < n; k++) if (y >= pTops[k]) i = k;
+    var f;
+    if (i < 0) f = Math.max(0, Math.min(1, (y - hB) / Math.max(1, pTops[0] - hB)));
+    else {
+      var fin_i = i < n - 1 ? Math.min(pTops[i + 1], pFin) : pFin;
+      f = Math.max(0, Math.min(1, (y - pTops[i]) / Math.max(1, fin_i - pTops[i])));
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) { i = n - 1; f = 1; }
+    }
+    var W = pBarra.clientWidth, x;
+    if (enLinea()) {
+      var rb = pBarra.getBoundingClientRect();
+      var ini = function (k) { var r = pEnl[k].getBoundingClientRect(); return r.left - rb.left; };
+      var ancho = function (k) { return pEnl[k].getBoundingClientRect().width; };
+      if (i < 0) x = f * ini(0);
+      else x = i === n - 1 ? ini(i) + f * (W - ini(i)) : ini(i) + f * (ini(i + 1) - ini(i));
+      if (pMarcas.dataset.modo !== "nav" || pMarcas.dataset.w != W) {
+        pMarcas.dataset.modo = "nav"; pMarcas.dataset.w = W;
+        pMarcas.innerHTML = pEnl.map(function (a, k) { return '<i style="left:' + ini(k).toFixed(1) + 'px"></i>'; }).join("");
+      }
+    } else {
+      x = i < 0 ? 0 : (i + f) / n * W;
+      if (pMarcas.dataset.modo !== "seg") {
+        pMarcas.dataset.modo = "seg"; pMarcas.dataset.w = "";
+        pMarcas.innerHTML = pEnl.map(function (a, k) { return k ? '<i style="left:' + (k / n * 100) + '%"></i>' : ""; }).join("");
+      }
+    }
+    prog.style.width = Math.max(0, Math.min(W, x)).toFixed(1) + "px";
+    if (i !== pActivo) {
+      pActivo = i;
+      pEnl.forEach(function (a, k) {
+        a.classList.toggle("activa", k === i);
+        a.classList.toggle("visitada", k < i);
+        if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("section[id]").forEach(function (s) { io.observe(s); });
+      pActual.innerHTML = i < 0 ? "" : pEnl[i].innerHTML;
+      if (i >= 0 && enLinea()) {
+        var a = pEnl[i], nv = nav;
+        if (a.offsetLeft < nv.scrollLeft || a.offsetLeft + a.offsetWidth > nv.scrollLeft + nv.clientWidth)
+          nv.scrollTo({ left: a.offsetLeft - nv.clientWidth / 3, behavior: "smooth" });
+      }
+    }
+  }
+  var pPend = false;
+  window.addEventListener("scroll", function () {
+    if (!pPend) { pPend = true; requestAnimationFrame(function () { pPend = false; pintar(); }); }
+  }, { passive: true });
+  nav.addEventListener("scroll", function () { pMarcas.dataset.w = ""; pintar(); }, { passive: true });
+  window.addEventListener("resize", medir);
+  window.addEventListener("load", medir);
+  /* Si se entra con #sala, mantener el ancla mientras la página termina de montarse */
+  var ancla = location.hash && document.getElementById(location.hash.slice(1)), anclaHasta = Date.now() + 4000;
+  function soltar() { ancla = null; }
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, soltar, { passive: true }); });
+  function reanclar() { if (ancla && Date.now() < anclaHasta) ancla.scrollIntoView(); }
+  /* Enlaces internos: al acabar el desplazamiento, corregir si las imágenes han movido la sala */
+  function ajustar(t, intentos) {
+    var d = t.getBoundingClientRect().top - hB;
+    if (Math.abs(d) > 4 && intentos > 0 && ancla === t) {
+      window.scrollBy({ top: d, behavior: "instant" });
+      setTimeout(function () { ajustar(t, intentos - 1); }, 500);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    ancla = t; anclaHasta = 0;
+    var t0 = Date.now(), hecho = false;
+    var fin = function () {
+      if (hecho) return;
+      if (Date.now() - t0 < 350) { if ("onscrollend" in window) window.addEventListener("scrollend", fin, { once: true }); return; }
+      hecho = true; ajustar(t, 3);
+    };
+    if ("onscrollend" in window) window.addEventListener("scrollend", fin, { once: true });
+    setTimeout(fin, 1800);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { reanclar(); medir(); }).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  medir();
+  if ("IntersectionObserver" in window) {
     var io2 = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visto"); io2.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
