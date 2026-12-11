@@ -28,10 +28,11 @@
     <a href="#nombres"><b>III</b> Los nombres</a>
     <a href="#investigacion"><b>IV</b> 500 años</a>
     <a href="#ciudad"><b>V</b> La ciudad púnica</a>
-    <a href="#fuentes"><b>VI</b> Los textos</a>
-    <a href="#cabo"><b>VII</b> Cabo Blanco</a>
-    <a href="#veredicto"><b>VIII</b> El veredicto</a>
-    <a href="#recursos"><b>IX</b> Recursos</a>
+    <a href="#excavacion"><b>VI</b> Excavar la ciudad</a>
+    <a href="#fuentes"><b>VII</b> Los textos</a>
+    <a href="#cabo"><b>VIII</b> Cabo Blanco</a>
+    <a href="#veredicto"><b>IX</b> El veredicto</a>
+    <a href="#recursos"><b>X</b> Recursos</a>
   </nav>
   <div class="nivel" role="group" aria-label="Nivel de lectura">
     <button type="button" data-nivel="esencial">Esencial</button>
@@ -284,10 +285,97 @@
   </div>
 </section>
 
-<!-- ============ VI. LOS TEXTOS ============ -->
-<section class="sala" id="fuentes">
+<!-- ============ VI. EXCAVAR LA CIUDAD ============ -->
+<section class="sala" id="excavacion">
   <header class="sala-cab">
     <span class="sala-num">VI</span>
+    <div>
+      <p class="sala-pre">El yacimiento a fondo</p>
+      <h2>Excavar la ciudad bárquida</h2>
+    </div>
+  </header>
+
+  <div class="txt">
+    <p class="entrada">Esta sala baja a la trinchera: la muralla tramo a tramo, las calles y los siete barrios, los preparativos para la guerra, el día del incendio y la cerámica que permite fecharlo todo.</p>
+    <p>Es el resultado de casi treinta años de campañas, desde 1990 hasta 2020, registradas unidad estratigráfica a unidad estratigráfica. La tesis las describe en más de 150 páginas; aquí se resume lo esencial de cada parte.</p>
+  </div>
+
+  <!-- A. Muralla -->
+  <h3 class="tit-bloque">1 · Recorre la muralla</h3>
+  <p class="ayuda">De la ladera noroeste al frente oriental. Elige un tramo, una torre o un elemento.</p>
+  <div class="explora" id="muralla">
+    <div class="explora-lista" role="tablist" id="murallaLista" aria-label="Tramos y torres de la muralla"></div>
+    <div class="explora-panel" id="murallaPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <div class="claves-mur" id="murallaClaves"></div>
+
+  <div class="galeria-fila afondo">
+    <figure><img src="img/torres-pisos.jpg" alt="Reconstrucción de los pisos de una torre hueca" loading="lazy" data-fig="torres-pisos"><figcaption>Los pisos de las torres huecas (Fig. VI.59).</figcaption></figure>
+    <figure><img src="img/milagrosa-esquema.jpg" alt="Esquema de la muralla púnica de Cartagena" loading="lazy" data-fig="milagrosa-esquema"><figcaption>El mismo esquema en Cartagena (Fig. VI.62a).</figcaption></figure>
+    <figure><img src="img/seccion-fortificacion.jpg" alt="Sección reconstruida de la fortificación" loading="lazy" data-fig="seccion-fortificacion"><figcaption>Muralla, muro intermedio y antemural (Fig. VI.66).</figcaption></figure>
+  </div>
+
+  <!-- B. Barrios -->
+  <h3 class="tit-bloque">2 · Calles y barrios</h3>
+  <div class="txt">
+    <p>En cuanto se levantó la muralla, sin pausa, se urbanizó el interior. Las cabañas de los constructores se desmontaron y se trazaron dos calles y siete barrios.</p>
+    <p>En el centro, las casas se alinean a las calles. En el sureste, junto a la muralla, no hay calles: los barrios se abren a grandes espacios comunes.</p>
+  </div>
+  <p class="ayuda">Pulsa los puntos del plano o los nombres de debajo. Detalle del sector oriental, donde se concentra la excavación; el barrio 7 queda en la cima, más al norte (Fig. VI.134).</p>
+  <div class="plano-barrios">
+    <div class="plano-caja" id="planoCaja">
+      <img src="img/plano-urbano.jpg" alt="Detalle del plano de la ciudad bárquida: sector oriental con calles, barrios y estancias" id="planoImg">
+    </div>
+    <div class="plano-panel" id="planoPanel" aria-live="polite"></div>
+  </div>
+
+  <div class="galeria-fila afondo">
+    <figure><img src="img/almazara.jpg" alt="Posible almazara en la estancia I" loading="lazy" data-fig="almazara"><figcaption>Almazara o lagar del barrio 3 (Fig. VI.155c).</figcaption></figure>
+    <figure><img src="img/anforas-enterradas.jpg" alt="Fosas con ánforas enterradas" loading="lazy" data-fig="anforas-enterradas"><figcaption>Ánforas enterradas en la estancia X (Fig. VI.146).</figcaption></figure>
+    <figure><img src="img/marcas-agua.jpg" alt="Alzado de la cisterna III con marcas de agua" loading="lazy" data-fig="marcas-agua"><figcaption>Las marcas del agua en la cisterna III (Fig. VI.187a).</figcaption></figure>
+  </div>
+
+  <!-- C. Guerra -->
+  <h3 class="tit-bloque">3 · Una ciudad que se prepara para la guerra</h3>
+  <div class="txt">
+    <p>En la fase II.2b, con un nuevo conflicto con Roma en el horizonte, la ciudad se reforma. Los cambios sacrifican espacio privado y común para reforzar las defensas.</p>
+  </div>
+  <div class="guerra" id="guerra"></div>
+
+  <!-- D. Fuego -->
+  <h3 class="tit-bloque">4 · El día del fuego</h3>
+  <div class="txt">
+    <p>El final fue violento. El incendio se cebó sobre todo con las casas pegadas a la muralla del sureste, donde la lucha fue más dura. El fuego y el abandono posterior sellaron los objetos donde estaban: por eso muchos se han podido reconstruir enteros.</p>
+  </div>
+  <div class="fuego" id="fuego"></div>
+
+  <!-- E. Reloj -->
+  <h3 class="tit-bloque">5 · El reloj de la cerámica</h3>
+  <div class="txt">
+    <p>¿Cómo se sabe que la ciudad duró solo unos treinta años? Por la cerámica, siempre leída dentro de la estratigrafía. Cada producción tiene unas fechas de fabricación; las que coinciden en un mismo nivel acotan cuándo se formó.</p>
+  </div>
+  <p class="ayuda">Barras: años en que se fabricó cada producción (a. C.). Pulsa una barra para leer por qué importa.</p>
+  <div class="reloj" id="reloj"></div>
+  <div class="reloj-nota" id="relojNota" aria-live="polite"></div>
+
+  <div class="caja-destacada afondo">
+    <h3>Lo que dice la cerámica</h3>
+    <p>La fundación queda ligada a la aparición de la campaniense A antigua, hacia 225-220 a. C., como en la muralla púnica de La Milagrosa, en Cartagena. El final, a la llegada del ánfora ebusitana T-8.1.3.2, en el último decenio del siglo III a. C.</p>
+    <p>Entre ambos, toda la vida de la ciudad cabe en las tres últimas décadas del siglo III a. C. La composición de sus conjuntos es casi idéntica a la de la Cartagena bárquida.</p>
+    <p>La cerámica ibérica también habla. En la fundación hay decoraciones vegetales complejas; en la destrucción estallan las escenas figuradas del estilo narrativo, con jinetes, emparentadas con La Serreta y Edeta.</p>
+  </div>
+
+  <div class="galeria-fila afondo">
+    <figure><img src="img/barnices-punicos.jpg" alt="Dibujo de cerámica de barniz negro púnico" loading="lazy" data-fig="barnices-punicos"><figcaption>Barniz negro púnico (Fig. VI.215).</figcaption></figure>
+    <figure><img src="img/pequenas-estampillas.jpg" alt="Dibujo de cerámicas de Pequeñas Estampillas y campaniense A" loading="lazy" data-fig="pequenas-estampillas"><figcaption>Pequeñas Estampillas y campaniense A (Fig. VI.218).</figcaption></figure>
+    <figure><img src="img/pithos-dibujo.jpg" alt="Dibujo del pithos ibérico con jinete" loading="lazy" data-fig="pithos-dibujo"><figcaption>El pithos del jinete (Fig. VI.231).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ VII. LOS TEXTOS ============ -->
+<section class="sala" id="fuentes">
+  <header class="sala-cab">
+    <span class="sala-num">VII</span>
     <div>
       <p class="sala-pre">Las fuentes</p>
       <h2>Trescientas palabras y una letra</h2>
@@ -337,7 +425,7 @@
 <!-- ============ VII. CABO BLANCO ============ -->
 <section class="sala sala-oscura" id="cabo">
   <header class="sala-cab">
-    <span class="sala-num">VII</span>
+    <span class="sala-num">VIII</span>
     <div>
       <p class="sala-pre">Filología y geografía</p>
       <h2>¿Ciudadela blanca o cabo blanco?</h2>
@@ -371,7 +459,7 @@
 <!-- ============ VIII. EL VEREDICTO ============ -->
 <section class="sala" id="veredicto">
   <header class="sala-cab">
-    <span class="sala-num">VIII</span>
+    <span class="sala-num">IX</span>
     <div>
       <p class="sala-pre">Conclusiones</p>
       <h2>¿Estuvo Ákra Leuké en el Tossal de Manises?</h2>
@@ -436,7 +524,7 @@
 <!-- ============ IX. RECURSOS ============ -->
 <section class="sala" id="recursos">
   <header class="sala-cab">
-    <span class="sala-num">IX</span>
+    <span class="sala-num">X</span>
     <div>
       <p class="sala-pre">Para aprender más</p>
       <h2>Recursos</h2>
@@ -503,6 +591,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/data.js"></script>
+<script src="js/data-excavacion.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

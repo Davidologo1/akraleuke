@@ -180,6 +180,86 @@
     fases.appendChild(el("div", { "class": "fase" + (/^II\./.test(f.f) ? " punica" : "") }, "<b>" + f.f + "</b>" + f.d));
   });
 
+  /* ---------- Sala VI: excavar la ciudad ---------- */
+  (function () {
+    var esc = function (t) { return String(t).replace(/"/g, ""); };
+    // Muralla
+    var ml = $("#murallaLista"), mp = $("#murallaPanel");
+    function mur(i, foco) {
+      var c = AL.muralla[i];
+      $$("button", ml).forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+      mp.innerHTML = '<img src="' + img(c.img) + '" alt="' + esc(AL.fig[c.img].t) + '" data-fig="' + c.img + '"><div><h4>' + c.n + '</h4><p class="k">' + c.z + '</p><ul class="datos-lista">' +
+        c.datos.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><p>' + c.d + '</p><p class="mas afondo">' + c.m + '</p></div>';
+      if (foco) ml.children[i].focus();
+    }
+    AL.muralla.forEach(function (c, i) {
+      var b = el("button", { type: "button", role: "tab" }, c.n + "<small>" + c.z + "</small>");
+      b.addEventListener("click", function () { mur(i); });
+      b.addEventListener("keydown", function (e) {
+        var n = AL.muralla.length;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); mur((i + 1) % n, true); }
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); mur((i - 1 + n) % n, true); }
+      });
+      ml.appendChild(b);
+    });
+    mur(0);
+    $("#murallaClaves").innerHTML = AL.murallaClaves.map(function (c) { return '<div class="clave-mur"><span>' + c.k + '</span>' + c.d + '</div>'; }).join("");
+
+    // Barrios
+    var caja = $("#planoCaja"), pp = $("#planoPanel");
+    function barrio(i) {
+      var b = AL.barrios[i];
+      $$(".punto", caja).forEach(function (x, j) { x.classList.toggle("on", j === i); x.setAttribute("aria-pressed", j === i); });
+      $$(".plano-ley button").forEach(function (x, j) { x.classList.toggle("on", j === i); });
+      pp.innerHTML = '<img src="' + img(b.img) + '" alt="' + esc(AL.fig[b.img].t) + '" data-fig="' + b.img + '"><h4>' + b.n + '</h4><p>' + b.d + '</p><p class="mas afondo">' + b.m + '</p>';
+    }
+    AL.barrios.forEach(function (b, i) {
+      var p = el("button", { type: "button", "class": "punto", style: "left:" + b.x + "%;top:" + b.y + "%", "aria-label": b.n, "aria-pressed": "false", title: b.n }, "<span>" + (i + 1) + "</span>" + (b.fuera ? '<em>' + b.fuera + '</em>' : ""));
+      p.addEventListener("click", function () { barrio(i); });
+      caja.appendChild(p);
+    });
+    var ley = el("div", { "class": "plano-ley" });
+    AL.barrios.forEach(function (b, i) {
+      var c = el("button", { type: "button" }, "<span>" + (i + 1) + "</span>" + b.n);
+      c.addEventListener("click", function () { barrio(i); });
+      ley.appendChild(c);
+    });
+    caja.parentNode.insertBefore(ley, caja.nextSibling);
+    barrio(2);
+
+    // Guerra
+    $("#guerra").innerHTML = AL.guerra.map(function (g, i) { return '<div class="guerra-item"><span class="gn">' + (i + 1) + '</span><b>' + g.n + '</b><p>' + g.d + '</p></div>'; }).join("") +
+      '<figure class="guerra-fig"><img src="img/plataforma-atarjea.jpg" alt="' + esc(AL.fig["plataforma-atarjea"].t) + '" loading="lazy" data-fig="plataforma-atarjea"><figcaption>Plataforma sobre el Patio de la Atarjea (Fig. VI.185).</figcaption></figure>';
+
+    // Fuego
+    $("#fuego").innerHTML = AL.fuego.map(function (f) { return '<article class="fuego-item"><img src="' + img(f.img) + '" alt="' + esc(AL.fig[f.img].t) + '" loading="lazy" data-fig="' + f.img + '"><div><b>' + f.n + '</b><p>' + f.d + '</p></div></article>'; }).join("");
+
+    // Reloj cerámico
+    var R = AL.reloj, rel = $("#reloj"), nota = $("#relojNota");
+    var pos = function (y) { return (R.from - y) / (R.from - R.to) * 100; };
+    var h = '<div class="reloj-eje">';
+    [450, 400, 350, 300, 250, 200, 150].forEach(function (y) { h += '<span style="left:' + pos(y) + '%">' + y + '</span>'; });
+    h += '</div><div class="reloj-cuerpo">';
+    R.bandas.forEach(function (b, k) { h += '<div class="banda b' + k + '" style="left:' + pos(b[0]) + '%;width:' + (pos(b[1]) - pos(b[0])) + '%"><span>' + b[2] + '</span></div>'; });
+    R.hitos.forEach(function (m, k) { h += '<div class="hito-r h' + k + '" style="left:' + pos(m[0]) + '%"><span>' + m[0] + '</span></div>'; });
+    R.grupos.forEach(function (g, gi) {
+      h += '<p class="reloj-g">' + g.g + '</p>';
+      g.items.forEach(function (it, ii) {
+        h += '<div class="reloj-fila"><span class="reloj-n">' + it.n + '</span><div class="reloj-pista"><button type="button" class="barra-r g' + gi + '" data-g="' + gi + '" data-i="' + ii + '" style="left:' + pos(it.a) + '%;width:' + (pos(it.b) - pos(it.a)) + '%" aria-label="' + esc(it.n) + ': ' + it.a + '-' + it.b + ' a. C."></button></div></div>';
+      });
+    });
+    h += '</div><p class="reloj-ley"><span class="ley-b"></span>Bandas: fundación y destrucción de la ciudad · <span class="ley-l"></span>' +
+      R.hitos.map(function (m) { return m[0] + ': ' + m[1]; }).join(' · ') + '</p>';
+    rel.innerHTML = h;
+    function verBarra(b) {
+      var it = R.grupos[b.dataset.g].items[b.dataset.i];
+      $$(".barra-r", rel).forEach(function (x) { x.classList.toggle("on", x === b); });
+      nota.innerHTML = '<b>' + it.n + '</b> · fabricada c. ' + it.a + '–' + it.b + ' a. C.<br>' + it.d;
+    }
+    $$(".barra-r", rel).forEach(function (b) { b.addEventListener("click", function () { verBarra(b); }); });
+    verBarra($$(".barra-r", rel)[4]);
+  })();
+
   /* ---------- VI. Diodoro ---------- */
   (function () {
     var D = AL.fuentes.diodoro, c = $("#diodoro");
@@ -318,7 +398,7 @@
       if (i >= AL.quiz.length) {
         var n = ok / AL.quiz.length;
         q.innerHTML = '<p class="qn">Resultado</p><p class="fin">' + ok + ' / ' + AL.quiz.length + '</p><p>' +
-          (n >= .8 ? "Excelente: podrías explicar la tesis en una visita guiada." : n >= .5 ? "Bien: tienes las claves. Repasa las salas VI y VII para afinar." : "Vuelve a recorrer las salas: el cuestionario te estará esperando.") +
+          (n >= .8 ? "Excelente: podrías explicar la tesis en una visita guiada." : n >= .5 ? "Bien: tienes las claves. Repasa las salas VII y VIII para afinar." : "Vuelve a recorrer las salas: el cuestionario te estará esperando.") +
           '</p><button type="button" class="btn btn-peq" id="qOtra">Volver a empezar</button>';
         $("#qOtra").addEventListener("click", function () { i = 0; ok = 0; pinta(); });
         return;

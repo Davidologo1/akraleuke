@@ -376,3 +376,88 @@ figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.6rem;line-height:1.5}
   .nivel button{padding:.25rem .55rem}
 }
 @media (max-width:520px){.tarjetas{grid-template-columns:1fr}.datos{grid-template-columns:1fr 1fr}.marca-gr{display:none}}
+
+/* ===== Sala VI: excavar la ciudad ===== */
+.datos-lista{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.datos-lista li{background:var(--cal);border-radius:99px;padding:.2rem .75rem;font-size:.88rem;color:var(--tinta2)}
+#muralla .explora-lista{max-height:640px;overflow-y:auto}
+.claves-mur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+.clave-mur{background:var(--mar2);color:#d8e2e6;border-radius:var(--r);padding:1.1rem 1.2rem;font-size:.95rem;line-height:1.5}
+.clave-mur span{display:block;font-family:var(--ff-t);font-size:1.7rem;color:#f1dcb5;margin-bottom:.3rem}
+
+.plano-barrios{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.plano-caja{position:relative;background:#fff;border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}
+.plano-caja img{width:100%;height:auto}
+.punto{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--terra);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.3);transition:transform .2s,background .2s;padding:0}
+.punto:hover{transform:translate(-50%,-50%) scale(1.12)}
+.punto.on{background:var(--mar);transform:translate(-50%,-50%) scale(1.18)}
+.plano-panel{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);padding:1.2rem 1.4rem;position:sticky;top:100px}
+.plano-panel img{border-radius:10px;width:100%;max-height:260px;object-fit:cover;cursor:zoom-in;margin-bottom:1rem}
+.plano-panel h4{font-family:var(--ff-t);font-weight:500;font-size:1.45rem;margin:0 0 .5rem;color:var(--mar2)}
+.plano-panel .mas{border-top:1px dashed var(--linea);padding-top:.9rem;color:var(--tinta2);font-size:1rem}
+.plano-panel .mas::before{content:"Más detalle";display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--terra);margin-bottom:.3rem}
+
+.guerra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 1rem}
+.guerra-item{background:var(--papel);border-radius:var(--r);padding:1.2rem 1.3rem;box-shadow:0 4px 16px rgba(20,30,40,.07);position:relative}
+.guerra-item .gn{position:absolute;top:1rem;right:1.1rem;font-family:var(--ff-t);font-size:1.6rem;color:var(--cal2)}
+.guerra-item b{display:block;font-family:var(--ff-t);font-weight:500;font-size:1.15rem;color:var(--mar2);margin-bottom:.4rem;padding-right:2rem}
+.guerra-item p{margin:0;font-size:.98rem;color:var(--tinta2);line-height:1.6}
+.guerra-fig{grid-column:1/-1;margin:.6rem 0 0}
+.guerra-fig img{border-radius:10px;width:100%;max-height:380px;object-fit:cover;cursor:zoom-in}
+
+.fuego{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.2rem 0}
+.fuego-item{display:grid;grid-template-columns:180px minmax(0,1fr);gap:1rem;background:#2a2320;color:#efe6dc;border-radius:var(--r);overflow:hidden}
+.fuego-item img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;min-height:170px}
+.fuego-item div{padding:1rem 1.2rem 1rem 0}
+.fuego-item b{display:block;font-family:var(--ff-t);font-weight:500;font-size:1.2rem;color:#f3b37a;margin-bottom:.4rem}
+.fuego-item p{margin:0;font-size:.97rem;line-height:1.6;color:#e0d6cb}
+
+.reloj{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);padding:1.2rem 1.4rem 1.4rem;overflow-x:auto}
+.reloj-eje,.reloj-cuerpo{margin-left:260px;position:relative;min-width:420px}
+.reloj-eje{height:1.6rem;border-bottom:1px solid var(--linea)}
+.reloj-eje span{position:absolute;transform:translateX(-50%);font-size:.82rem;color:var(--tinta2)}
+.reloj-cuerpo{padding-top:2.6rem}
+.banda{position:absolute;top:0;bottom:0;background:rgba(181,88,47,.12);border-left:1px dashed var(--terra);border-right:1px dashed var(--terra)}
+.banda span{position:absolute;bottom:-1.5rem;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--terra);white-space:nowrap;font-weight:600}
+.hito-r{position:absolute;top:1.4rem;bottom:0;border-left:2px solid var(--mar)}
+.hito-r span{position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-size:.74rem;font-weight:700;color:var(--mar);white-space:nowrap}
+.hito-r.h1{top:2.3rem}.hito-r.h1 span{top:-1.3rem}
+.reloj-cuerpo{padding-bottom:1.8rem}
+.reloj-ley{font-size:.85rem;color:var(--tinta2);margin:1rem 0 0;line-height:1.6}
+.ley-b,.ley-l{display:inline-block;vertical-align:middle;margin-right:.35rem}
+.ley-b{width:18px;height:12px;background:rgba(181,88,47,.18);border:1px dashed var(--terra)}
+.ley-l{width:2px;height:14px;background:var(--mar);margin-left:.4rem}
+.reloj-g{position:relative;margin:1rem 0 .4rem -260px;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--terra)}
+.reloj-fila{position:relative;height:30px;margin-bottom:4px}
+.reloj-n{position:absolute;right:100%;margin-right:14px;width:246px;text-align:right;font-size:.88rem;line-height:1.2;top:50%;transform:translateY(-50%);color:var(--tinta)}
+.reloj-pista{position:absolute;inset:0}
+.barra-r{position:absolute;top:6px;height:18px;border:0;border-radius:99px;background:var(--mar);opacity:.75;padding:0;transition:opacity .2s}
+.barra-r.g1{background:#7a3b22}
+.barra-r:hover,.barra-r.on{opacity:1;outline:2px solid var(--ocre);outline-offset:2px}
+.reloj-nota{background:var(--cal2);border-radius:var(--r);padding:1rem 1.3rem;margin-top:1rem;min-height:4rem;font-size:1rem;line-height:1.6;max-width:880px}
+.reloj-nota b{color:var(--mar2)}
+
+@media (max-width:860px){
+  .claves-mur,.guerra,.fuego{grid-template-columns:1fr}
+  .plano-barrios{grid-template-columns:1fr}
+  .plano-panel{position:static}
+  .punto{width:28px;height:28px;font-size:.78rem}
+  .fuego-item{grid-template-columns:120px minmax(0,1fr)}
+  #muralla .explora-lista{max-height:none}
+  .reloj-eje,.reloj-cuerpo{margin-left:170px}
+  .reloj-n{width:160px;font-size:.78rem}
+  .reloj-g{margin-left:-170px}
+}
+
+.banda.b0 span{left:auto;right:3px;transform:none}
+.banda.b1 span{left:3px;transform:none}
+.plano-barrios{grid-template-areas:"caja panel" "ley panel"}
+.plano-caja{grid-area:caja}.plano-panel{grid-area:panel}.plano-ley{grid-area:ley}
+.plano-ley{display:flex;flex-wrap:wrap;gap:.4rem}
+.plano-ley button{border:1px solid var(--linea);background:var(--papel);border-radius:99px;padding:.25rem .7rem .25rem .3rem;font-size:.85rem;color:var(--tinta);display:inline-flex;align-items:center;gap:.4rem}
+.plano-ley button span{background:var(--terra);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.plano-ley button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.plano-ley button.on span{background:#fff;color:var(--mar)}
+@media (max-width:860px){.plano-barrios{grid-template-areas:"caja" "ley" "panel"}}
+
+.punto em{position:absolute;left:115%;top:50%;transform:translateY(-50%);font-style:normal;font-size:.72rem;background:var(--mar2);color:#fff;border-radius:4px;padding:.05rem .35rem;white-space:nowrap}
